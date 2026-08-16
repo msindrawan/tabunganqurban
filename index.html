@@ -21,10 +21,10 @@
                 extend: {
                     colors: {
                         qurban: {
-                            light: '#ECFDF5', // Emerald 50
-                            primary: '#059669', // Emerald 600
-                            dark: '#064E3B', // Emerald 900
-                            accent: '#D97706', // Amber 600
+                            base: '#E2E2D2',     // Beige (Background)
+                            primary: '#243447',  // Slate Blue (Secondary elements, hero)
+                            dark: '#141D26',     // Navy Dark (Header, text)
+                            accent: '#C51F5D',   // Magenta (Highlights, LUNAS, Target)
                         }
                     },
                     fontFamily: {
@@ -32,7 +32,7 @@
                         arabic: ['"Amiri"', 'serif'],
                     },
                     boxShadow: {
-                        'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
+                        'glass': '0 8px 32px 0 rgba(20, 29, 38, 0.1)',
                     }
                 }
             }
@@ -42,8 +42,8 @@
     <!-- Custom CSS -->
     <style>
         body {
-            background-color: #f8fafc;
-            background-image: radial-gradient(#059669 0.5px, transparent 0.5px), radial-gradient(#059669 0.5px, #f8fafc 0.5px);
+            background-color: #E2E2D2;
+            background-image: radial-gradient(#243447 0.5px, transparent 0.5px), radial-gradient(#243447 0.5px, #E2E2D2 0.5px);
             background-size: 20px 20px;
             background-position: 0 0, 10px 10px;
             -webkit-tap-highlight-color: transparent;
@@ -51,10 +51,10 @@
         
         /* Glassmorphism Effect */
         .glass-card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.7);
         }
 
         /* Animated Progress Bar Striping */
@@ -69,67 +69,65 @@
             to { background-position: 0 0; }
         }
 
-        /* Smooth Scrolling */
         html { scroll-behavior: smooth; }
 
-        /* Mobile specific fixes */
         @media (max-width: 640px) {
             .container { padding-left: 1rem; padding-right: 1rem; }
         }
     </style>
 </head>
-<body class="text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="text-qurban-dark font-sans min-h-screen flex flex-col">
 
     <!-- Header -->
-    <header class="bg-qurban-primary text-white shadow-lg sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
+    <header class="bg-qurban-dark text-qurban-base shadow-lg sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
         <div class="container mx-auto py-3 flex justify-between items-center px-4 md:px-0">
             <div class="flex items-center gap-3">
-                <div class="bg-white text-qurban-primary p-2 rounded-xl w-10 h-10 flex items-center justify-center shadow-md">
+                <div class="bg-qurban-accent text-white p-2 rounded-xl w-10 h-10 flex items-center justify-center shadow-md">
                     <i class="fa-solid fa-kaaba text-lg"></i>
                 </div>
                 <div class="leading-tight">
-                    <h1 class="font-bold text-lg tracking-tight">Tabungan Qurban</h1>
-                    <p class="text-[10px] text-qurban-light uppercase tracking-wider font-semibold">Puri Hijau 2027</p>
+                    <h1 class="font-bold text-lg tracking-tight text-white">Tabungan Qurban</h1>
+                    <p class="text-[10px] text-qurban-base uppercase tracking-wider font-semibold opacity-80">Puri Hijau 2027</p>
                 </div>
             </div>
             
             <!-- Ayat (Visible on Desktop only for cleanliness) -->
             <div class="hidden md:block text-right">
-                <p class="font-arabic text-xl text-yellow-300 drop-shadow-sm">فَصَلِّ لِرَبِّكَ وَانْحَرْ</p>
+                <p class="font-arabic text-xl text-qurban-accent drop-shadow-sm">فَصَلِّ لِرَبِّكَ وَانْحَرْ</p>
             </div>
             
             <!-- Mobile Menu Icon (Visual only) -->
-            <div class="md:hidden text-qurban-light opacity-80">
+            <div class="md:hidden text-qurban-base opacity-80">
                 <i class="fa-solid fa-mosque"></i>
             </div>
         </div>
     </header>
 
     <!-- Hero / Countdown -->
-    <section class="bg-qurban-dark text-white py-8 relative overflow-hidden rounded-b-[2rem] shadow-xl mb-6 px-4 md:px-0">
-        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
+    <section class="bg-qurban-primary text-white py-8 relative overflow-hidden rounded-b-[2rem] shadow-xl mb-6 px-4 md:px-0">
+        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
         
         <div class="container mx-auto text-center relative z-10">
-            <h2 class="text-sm font-semibold uppercase tracking-widest text-qurban-light mb-1">Menuju Idul Adha 1447 H</h2>
+            <h2 class="text-sm font-semibold uppercase tracking-widest text-qurban-base mb-1">Menuju Idul Adha 1447 H</h2>
             <p class="text-xs opacity-75 mb-6">Target: 16 Mei 2027</p>
 
             <!-- Countdown Grid -->
             <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto px-2">
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/10">
-                    <span id="days" class="block text-xl md:text-3xl font-bold text-yellow-400">00</span>
-                    <span class="text-[10px] uppercase">Hari</span>
+                <div class="bg-qurban-dark/40 backdrop-blur-sm rounded-lg p-2 border border-white/10 shadow-sm">
+                    <span id="days" class="block text-xl md:text-3xl font-bold text-qurban-accent">00</span>
+                    <span class="text-[10px] uppercase text-qurban-base">Hari</span>
                 </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/10">
+                <div class="bg-qurban-dark/40 backdrop-blur-sm rounded-lg p-2 border border-white/10 shadow-sm">
                     <span id="hours" class="block text-xl md:text-3xl font-bold text-white">00</span>
-                    <span class="text-[10px] uppercase">Jam</span>
+                    <span class="text-[10px] uppercase text-qurban-base">Jam</span>
                 </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/10">
+                <div class="bg-qurban-dark/40 backdrop-blur-sm rounded-lg p-2 border border-white/10 shadow-sm">
                     <span id="minutes" class="block text-xl md:text-3xl font-bold text-white">00</span>
-                    <span class="text-[10px] uppercase">Menit</span>
+                    <span class="text-[10px] uppercase text-qurban-base">Menit</span>
                 </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/10">
-                    <span id="seconds" class="block text-xl md:text-3xl font-bold text-red-400">00</span>
-                    <span class="text-[10px] uppercase">Detik</span>
+                <div class="bg-qurban-dark/40 backdrop-blur-sm rounded-lg p-2 border border-white/10 shadow-sm">
+                    <span id="seconds" class="block text-xl md:text-3xl font-bold text-qurban-accent">00</span>
+                    <span class="text-[10px] uppercase text-qurban-base">Detik</span>
                 </div>
             </div>
         </div>
@@ -140,32 +138,32 @@
         
         <!-- Summary Stats (Stacked on Mobile) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
-            <div class="glass-card p-4 rounded-xl flex items-center justify-between shadow-sm border-l-4 border-qurban-primary">
+            <div class="glass-card p-4 rounded-xl flex items-center justify-between shadow-glass border-l-4 border-qurban-primary">
                 <div>
-                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wide">Total Peserta</p>
-                    <p id="total-participants" class="text-2xl font-bold text-slate-800">0</p>
+                    <p class="text-qurban-primary text-xs font-bold uppercase tracking-wide">Total Peserta</p>
+                    <p id="total-participants" class="text-2xl font-bold text-qurban-dark">0</p>
                 </div>
-                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-qurban-primary">
+                <div class="w-10 h-10 rounded-full bg-qurban-primary/10 flex items-center justify-center text-qurban-primary">
                     <i class="fa-solid fa-users"></i>
                 </div>
             </div>
 
-            <div class="glass-card p-4 rounded-xl flex items-center justify-between shadow-sm border-l-4 border-yellow-500">
+            <div class="glass-card p-4 rounded-xl flex items-center justify-between shadow-glass border-l-4 border-qurban-accent">
                 <div>
-                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wide">Terkumpul</p>
-                    <p id="total-collected" class="text-2xl font-bold text-slate-800">Rp 0</p>
+                    <p class="text-qurban-accent text-xs font-bold uppercase tracking-wide">Terkumpul</p>
+                    <p id="total-collected" class="text-2xl font-bold text-qurban-dark">Rp 0</p>
                 </div>
-                <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                <div class="w-10 h-10 rounded-full bg-qurban-accent/10 flex items-center justify-center text-qurban-accent">
                     <i class="fa-solid fa-wallet"></i>
                 </div>
             </div>
             
-            <div class="glass-card p-4 rounded-xl flex items-center justify-between shadow-sm border-l-4 border-blue-500">
+            <div class="glass-card p-4 rounded-xl flex items-center justify-between shadow-glass border-l-4 border-qurban-dark">
                 <div>
-                    <p class="text-slate-500 text-xs font-bold uppercase tracking-wide">Target/Orang</p>
-                    <p class="text-xl font-bold text-slate-800">Rp 3.200.000</p>
+                    <p class="text-qurban-dark text-xs font-bold uppercase tracking-wide opacity-80">Target/Orang</p>
+                    <p class="text-xl font-bold text-qurban-dark">Rp 3.500.000</p>
                 </div>
-                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                <div class="w-10 h-10 rounded-full bg-qurban-dark/10 flex items-center justify-center text-qurban-dark">
                     <i class="fa-solid fa-bullseye"></i>
                 </div>
             </div>
@@ -173,17 +171,17 @@
 
         <!-- Charts (Stacked on Mobile) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-            <div class="glass-card p-5 rounded-xl shadow-sm">
-                <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
+            <div class="glass-card p-5 rounded-xl shadow-glass">
+                <h3 class="font-bold text-qurban-dark text-sm mb-4 flex items-center">
                     <i class="fa-solid fa-chart-pie mr-2 text-qurban-primary"></i> Progres Keseluruhan
                 </h3>
                 <div class="relative h-48 w-full">
                     <canvas id="overallChart"></canvas>
                 </div>
             </div>
-            <div class="glass-card p-5 rounded-xl shadow-sm">
-                <h3 class="font-bold text-slate-700 text-sm mb-4 flex items-center">
-                    <i class="fa-solid fa-trophy mr-2 text-yellow-500"></i> 5 Penabung Tertinggi
+            <div class="glass-card p-5 rounded-xl shadow-glass">
+                <h3 class="font-bold text-qurban-dark text-sm mb-4 flex items-center">
+                    <i class="fa-solid fa-trophy mr-2 text-qurban-accent"></i> 5 Penabung Tertinggi
                 </h3>
                 <div class="relative h-48 w-full">
                     <canvas id="topSaversChart"></canvas>
@@ -192,11 +190,11 @@
         </div>
 
         <!-- Search, Filter & List -->
-        <div class="glass-card rounded-xl shadow-lg overflow-hidden">
+        <div class="glass-card rounded-xl shadow-glass overflow-hidden">
             <!-- Header List with Sorting, Search & Export -->
-            <div class="p-4 bg-white border-b border-slate-100 sticky top-0 z-20">
+            <div class="p-4 bg-white/60 border-b border-qurban-primary/10 sticky top-0 z-20">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <h3 class="font-bold text-lg text-slate-800 flex items-center">
+                    <h3 class="font-bold text-lg text-qurban-dark flex items-center">
                         <i class="fa-solid fa-list-check mr-2 text-qurban-primary"></i> Data Peserta
                     </h3>
                     
@@ -204,28 +202,28 @@
                         
                         <!-- Search Input -->
                         <div class="relative flex-grow sm:flex-grow-0">
-                            <input type="text" id="search-input" placeholder="Cari nama..." class="w-full sm:w-48 bg-slate-50 border border-slate-200 text-sm rounded-lg px-4 py-2.5 pl-10 focus:outline-none focus:ring-2 focus:ring-qurban-primary transition-all">
-                            <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                            <input type="text" id="search-input" placeholder="Cari nama..." class="w-full sm:w-48 bg-white/80 border border-qurban-primary/20 text-sm rounded-lg px-4 py-2.5 pl-10 focus:outline-none focus:ring-2 focus:ring-qurban-accent transition-all text-qurban-dark">
+                            <i class="fa-solid fa-search absolute left-3.5 top-3 text-qurban-primary/60 text-sm"></i>
                         </div>
 
                         <!-- Sort Dropdown -->
                         <div class="relative flex-grow sm:flex-grow-0">
-                            <select id="sort-input" class="w-full sm:w-auto bg-slate-50 border border-slate-200 text-sm rounded-lg px-4 py-2.5 appearance-none focus:outline-none focus:ring-2 focus:ring-qurban-primary transition-all pr-8 cursor-pointer text-slate-600">
+                            <select id="sort-input" class="w-full sm:w-auto bg-white/80 border border-qurban-primary/20 text-sm rounded-lg px-4 py-2.5 appearance-none focus:outline-none focus:ring-2 focus:ring-qurban-accent transition-all pr-8 cursor-pointer text-qurban-dark">
                                 <option value="default">Urutan No</option>
                                 <option value="name-asc">Nama (A - Z)</option>
                                 <option value="name-desc">Nama (Z - A)</option>
                                 <option value="saldo-desc">Saldo Terbanyak</option>
                                 <option value="saldo-asc">Saldo Terkecil</option>
                             </select>
-                            <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-slate-400 text-xs pointer-events-none"></i>
+                            <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-qurban-primary/60 text-xs pointer-events-none"></i>
                         </div>
 
                         <!-- Export Buttons -->
                         <div class="flex gap-2 justify-end">
-                            <button onclick="exportData('csv')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm border border-emerald-700" title="Export ke CSV">
+                            <button onclick="exportData('csv')" class="bg-qurban-primary hover:bg-qurban-dark text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm" title="Export ke CSV">
                                 <i class="fa-solid fa-file-csv"></i> CSV
                             </button>
-                            <button onclick="exportData('txt')" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm border border-slate-800" title="Export ke TXT">
+                            <button onclick="exportData('txt')" class="bg-qurban-dark hover:bg-black text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm" title="Export ke TXT">
                                 <i class="fa-solid fa-file-lines"></i> TXT
                             </button>
                         </div>
@@ -234,7 +232,7 @@
             </div>
 
             <!-- Header Columns (Hidden on Mobile) -->
-            <div class="hidden md:grid grid-cols-12 bg-slate-50 p-3 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+            <div class="hidden md:grid grid-cols-12 bg-qurban-primary/5 p-3 text-xs font-bold text-qurban-primary uppercase tracking-wider border-b border-qurban-primary/10">
                 <div class="col-span-1 text-center">No</div>
                 <div class="col-span-4">Nama Peserta</div>
                 <div class="col-span-3 text-right">Saldo</div>
@@ -243,167 +241,94 @@
             </div>
 
             <!-- List Container -->
-            <div id="participant-list" class="divide-y divide-slate-100 bg-white">
+            <div id="participant-list" class="divide-y divide-qurban-primary/10 bg-white/40">
                 <!-- Javascript injects rows here -->
             </div>
 
             <!-- Rincian Tabungan Hyperlink -->
-            <div class="p-4 bg-slate-50 border-t border-slate-100 text-center">
-                <a href="https://docs.google.com/spreadsheets/d/1rmHUgrgaEVKrH_GNal82LeqShzWhoU-gd2eYHkxz-Zg/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-qurban-primary hover:text-qurban-dark hover:underline transition-all">
+            <div class="p-4 bg-qurban-primary/5 border-t border-qurban-primary/10 text-center">
+                <a href="https://docs.google.com/spreadsheets/d/1rmHUgrgaEVKrH_GNal82LeqShzWhoU-gd2eYHkxz-Zg/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-qurban-primary hover:text-qurban-accent hover:underline transition-all">
                     <i class="fa-solid fa-file-excel"></i> Lihat Rincian Tabungan Lengkap (Excel)
                 </a>
             </div>
         </div>
         
         <!-- Contact & Address Section -->
-        <div class="glass-card mt-6 p-6 rounded-xl text-center shadow-sm relative overflow-hidden">
+        <div class="glass-card mt-6 p-6 rounded-xl text-center shadow-glass relative overflow-hidden">
             <!-- Decorative Top Border -->
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-qurban-primary to-yellow-400"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-qurban-primary to-qurban-accent"></div>
             
-            <h3 class="font-bold text-slate-800 mb-4 flex justify-center items-center gap-2">
-               <i class="fa-solid fa-circle-info text-qurban-primary"></i> Layanan Informasi
+            <h3 class="font-bold text-qurban-dark mb-4 flex justify-center items-center gap-2">
+               <i class="fa-solid fa-circle-info text-qurban-accent"></i> Layanan Informasi
             </h3>
             
-            <p class="text-sm text-slate-600 mb-3">
+            <p class="text-sm text-qurban-dark/80 mb-3">
                 Untuk konsultasi dan pendaftaran silahkan hubungi:
             </p>
             
             <!-- Contacts Grid -->
             <div class="flex flex-col md:flex-row justify-center items-center gap-3 md:gap-6 mb-5">
                <!-- Contact 1 -->
-               <a href="https://wa.me/6285669669222" class="flex items-center gap-3 bg-white bg-opacity-60 px-5 py-3 rounded-lg border border-slate-200 shadow-sm hover:shadow-md hover:border-qurban-primary transition-all group w-full md:w-auto justify-center">
-                   <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center group-hover:bg-green-500 transition-colors">
-                       <i class="fa-brands fa-whatsapp text-green-600 text-xl group-hover:text-white transition-colors"></i>
+               <a href="https://wa.me/6285669669222" class="flex items-center gap-3 bg-white/80 px-5 py-3 rounded-lg border border-qurban-primary/20 shadow-sm hover:shadow-md hover:border-qurban-accent transition-all group w-full md:w-auto justify-center">
+                   <div class="w-10 h-10 rounded-full bg-qurban-primary/10 flex items-center justify-center group-hover:bg-qurban-accent transition-colors">
+                       <i class="fa-brands fa-whatsapp text-qurban-primary text-xl group-hover:text-white transition-colors"></i>
                    </div>
                    <div class="text-left">
-                       <p class="font-bold text-slate-700 text-sm group-hover:text-qurban-primary">M. Sani Indrawan</p>
-                       <p class="font-mono text-xs text-slate-500">0856-6966-9222</p>
+                       <p class="font-bold text-qurban-dark text-sm group-hover:text-qurban-accent transition-colors">M. Sani Indrawan</p>
+                       <p class="font-mono text-xs text-qurban-dark/60">0856-6966-9222</p>
                    </div>
                </a>
 
                <!-- Contact 2 -->
-               <a href="https://wa.me/6281229318931" class="flex items-center gap-3 bg-white bg-opacity-60 px-5 py-3 rounded-lg border border-slate-200 shadow-sm hover:shadow-md hover:border-qurban-primary transition-all group w-full md:w-auto justify-center">
-                   <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center group-hover:bg-green-500 transition-colors">
-                       <i class="fa-brands fa-whatsapp text-green-600 text-xl group-hover:text-white transition-colors"></i>
+               <a href="https://wa.me/6281229318931" class="flex items-center gap-3 bg-white/80 px-5 py-3 rounded-lg border border-qurban-primary/20 shadow-sm hover:shadow-md hover:border-qurban-accent transition-all group w-full md:w-auto justify-center">
+                   <div class="w-10 h-10 rounded-full bg-qurban-primary/10 flex items-center justify-center group-hover:bg-qurban-accent transition-colors">
+                       <i class="fa-brands fa-whatsapp text-qurban-primary text-xl group-hover:text-white transition-colors"></i>
                    </div>
                    <div class="text-left">
-                       <p class="font-bold text-slate-700 text-sm group-hover:text-qurban-primary">Margiyono</p>
-                       <p class="font-mono text-xs text-slate-500">0812-2931-8931</p>
+                       <p class="font-bold text-qurban-dark text-sm group-hover:text-qurban-accent transition-colors">Margiyono</p>
+                       <p class="font-mono text-xs text-qurban-dark/60">0812-2931-8931</p>
                    </div>
                </a>
             </div>
 
             <!-- Address -->
-            <div class="text-xs text-slate-500 border-t border-slate-200 pt-4 mt-2">
+            <div class="text-xs text-qurban-dark/70 border-t border-qurban-primary/10 pt-4 mt-2">
                <p class="flex justify-center items-start md:items-center gap-2">
-                   <i class="fa-solid fa-location-dot text-red-500 mt-0.5 md:mt-0"></i> 
-                   <span><span class="font-semibold">Alamat:</span> Perumahan Puri Hijau, Jl. Pulau Singkep 7 Sukabumi Bandar Lampung</span>
+                   <i class="fa-solid fa-location-dot text-qurban-accent mt-0.5 md:mt-0"></i> 
+                   <span><span class="font-semibold text-qurban-dark">Alamat:</span> Perumahan Puri Hijau, Jl. Pulau Singkep 7 Sukabumi Bandar Lampung</span>
                </p>
-            </div>
-
-            <!-- Aplikasi Lainnya -->
-            <div class="mt-6 pt-5 border-t border-slate-100">
-                <h4 class="font-bold text-slate-700 text-sm mb-4">Aplikasi Lainnya dari Pengembang</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3 text-left">
-                    <!-- App 1 -->
-                    <a href="https://kalkulatorsyariah.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-md transition-all group">
-                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
-                            <i class="fa-solid fa-calculator text-xs"></i>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-800">Kalkulator Talak, Iddah & Hadhanah</span>
-                    </a>
-                    
-                    <!-- App 2 -->
-                    <a href="https://hitungzakat.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-md transition-all group">
-                        <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center group-hover:bg-green-600 group-hover:text-white transition-colors shrink-0">
-                            <i class="fa-solid fa-hand-holding-dollar text-xs"></i>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-800">Hitung Zakat Maal</span>
-                    </a>
-
-                    <!-- App 3 -->
-                    <a href="https://bagihasil-43q.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-md transition-all group">
-                        <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors shrink-0">
-                            <i class="fa-solid fa-handshake text-xs"></i>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-800">Kalkulator Mudharabah & Musyarakah</span>
-                    </a>
-
-                    <!-- App 4 -->
-                    <a href="https://hitungwarisku.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-md transition-all group">
-                        <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-colors shrink-0">
-                            <i class="fa-solid fa-users-between-lines text-xs"></i>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-800">Kalkulator Waris</span>
-                    </a>
-
-                    <!-- App 5 -->
-                    <a href="https://msindrawan.github.io/jamsholat/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-md transition-all group">
-                        <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors shrink-0">
-                            <i class="fa-solid fa-clock text-xs"></i>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-800">Jam Sholat Wilayah Lampung</span>
-                    </a>
-                </div>
             </div>
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="mt-auto bg-white border-t border-slate-200 py-6">
+    <footer class="mt-auto bg-qurban-dark text-qurban-base border-t-4 border-qurban-accent py-6">
         <div class="container mx-auto px-4 text-center">
-            <p class="text-sm font-semibold text-qurban-primary">Tabungan Qurban Puri Hijau 2027</p>
-            <p class="text-xs text-slate-400 mt-1">
-                Dikembangkan oleh <span class="font-bold text-slate-600">Ayah Syathir</span>
+            <p class="text-sm font-semibold text-white">Tabungan Qurban Puri Hijau 2027</p>
+            <p class="text-xs text-qurban-base/60 mt-1">
+                Dikembangkan oleh <span class="font-bold text-white">Ayah Syathir</span>
             </p>
-            <p class="text-[10px] text-slate-300 mt-2 font-mono">v1.8</p> <!-- Updated Version -->
+            <p class="text-[10px] text-qurban-base/40 mt-2 font-mono">v2.1 - Custom Palette & Target Fixed</p>
         </div>
     </footer>
 
     <!-- JAVASCRIPT Logic -->
     <script>
         // --- KONFIGURASI UTAMA ---
-        const TARGET_PER_PERSON = 3200000;
+        const TARGET_PER_PERSON = 3500000;
         const TARGET_DATE = new Date("May 26, 2027 00:00:00").getTime();
 
         // --- DATA PESERTA ---
         const participants = [
-            // KELOMPOK 1
-            { id: 1, name: "Margiyono", deposited: 3200000 },
-            { id: 2, name: "Komarudin", deposited: 3228000 },
-            { id: 3, name: "Sugiarto", deposited: 3328000 },
-            { id: 4, name: "Agus Sunarji", deposited: 3228000 },
-            { id: 5, name: "Chandra Arif", deposited: 3200000 },
-            { id: 6, name: "Teguh Widodo bin Dimin qq Daniel Conery", deposited: 3200000 },
-            { id: 7, name: "Martadinata", deposited: 3200000 },
-            
-            // KELOMPOK 2
-            { id: 8, name: "Tofik Hidayat", deposited: 3242000 },
-            { id: 9, name: "Setyo Nugroho", deposited: 3200000 },
-            { id: 10, name: "M Royhan Andri qq M Sani Indrawan", deposited: 3200000 },
-            { id: 11, name: "Rohaini binti Burhani qq S.Siregar", deposited: 3200000 },
-            { id: 12, name: "Heri Dwi Saputra", deposited: 3342000 },
-            { id: 13, name: "Ahmad ayyash al zayn bin asep rian bintang pamungkas", deposited: 3200000 },
-            { id: 14, name: "Putri Lintang Veda binti Fitrah Sakti", deposited: 3228000 },
-            
-            // KELOMPOK 3
-            { id: 15, name: "Slamet Hardianto", deposited: 3200000 },
-            { id: 16, name: "Irwansyah", deposited: 3200000 },
-            { id: 17, name: "Ananta Teratiksa", deposited: 3200000 },
-            { id: 18, name: "Andi Imawan", deposited: 3200000 },
-            { id: 19, name: "Muhammad Azizi Nasution Bin Rufdi Yunanda Nst", deposited: 3200000 },
-            { id: 20, name: "Bima Nugroho Putra", deposited: 3200000 },
-            { id: 21, name: "Aldi Harliansah", deposited: 3200000 },
-            
-            // KELOMPOK 4
-            { id: 22, name: "Ilma Nindita R binti Margiyono", deposited: 3200000 },
-            { id: 23, name: "Alm. Ponco Inangun qq. Slamet H", deposited: 3200000 },
-            { id: 24, name: "Anindya Jati Widya Ningrum", deposited: 3200000 },
-            { id: 25, name: "Umi Kalsum binti Musad", deposited: 3200000 },
-            { id: 26, name: "Faiz Rahmatullah bin Setyo Nugroho", deposited: 3200000 },
-            { id: 27, name: "Donal Akbar", deposited: 3200000 },
-            { id: 28, name: " M. Agra Setiadi bin Arif Setiadi", deposited: 3200000 }
+            // KELOMPOK 1 (Data Sampel)
+            { id: 1, name: "Ahmad Fauzi", deposited: 1500000 },
+            { id: 2, name: "Budi Santoso", deposited: 3500000 },
+            { id: 3, name: "Citra Lestari", deposited: 500000 },
+            { id: 4, name: "Deni Pratama", deposited: 2750000 },
+            { id: 5, name: "Eko Wahyudi", deposited: 0 },
+            { id: 6, name: "Fatimah Zahra", deposited: 3500000 },
+            { id: 7, name: "Gilang Ramadhan", deposited: 1200000 }
         ];
 
         // --- STATE FILTER & SORT ---
@@ -420,7 +345,7 @@
 
             if (distance < 0) {
                 clearInterval(countdown);
-                document.getElementById("days").parentElement.parentElement.innerHTML = "<div class='col-span-4 text-center text-yellow-300 font-bold'>Waktu Qurban Telah Tiba!</div>";
+                document.getElementById("days").parentElement.parentElement.innerHTML = "<div class='col-span-4 text-center text-qurban-accent font-bold'>Waktu Qurban Telah Tiba!</div>";
                 return;
             }
 
@@ -453,7 +378,7 @@
                     labels: ['Terkumpul', 'Kekurangan'],
                     datasets: [{
                         data: [totalCollected, Math.max(0, totalRequired - totalCollected)],
-                        backgroundColor: ['#059669', '#f1f5f9'],
+                        backgroundColor: ['#C51F5D', '#E2E2D2'], // Magenta & Beige
                         borderWidth: 0
                     }]
                 },
@@ -472,11 +397,11 @@
                         ctx.restore();
                         ctx.font = "bold 1.5em sans-serif";
                         ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#059669";
+                        ctx.fillStyle = "#C51F5D"; // Accent color for percent
                         var text = percent + "%", textX = Math.round((width - ctx.measureText(text).width) / 2), textY = height / 2 - 10;
                         ctx.fillText(text, textX, textY);
                         ctx.font = "0.7em sans-serif";
-                        ctx.fillStyle = "#94a3b8";
+                        ctx.fillStyle = "#141D26"; // Dark for subtext
                         var sub = "Tercapai", subX = Math.round((width - ctx.measureText(sub).width) / 2), subY = height / 2 + 15;
                         ctx.fillText(sub, subX, subY);
                         ctx.save();
@@ -496,7 +421,7 @@
                     datasets: [{
                         label: 'Saldo',
                         data: sorted.map(p => p.deposited),
-                        backgroundColor: '#F59E0B',
+                        backgroundColor: '#243447', // Slate Blue for bars
                         borderRadius: 4,
                         barThickness: 20
                     }]
@@ -507,7 +432,7 @@
                     plugins: { legend: { display: false } },
                     scales: {
                         y: { display: false },
-                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#141D26' } }
                     }
                 }
             });
@@ -524,35 +449,35 @@
                 const percent = Math.min((p.deposited / TARGET_PER_PERSON) * 100, 100);
                 const isLunas = p.deposited >= TARGET_PER_PERSON;
                 
-                // Color Logic
-                let colorClass = "bg-red-500";
-                if(percent > 25) colorClass = "bg-orange-500";
-                if(percent > 50) colorClass = "bg-yellow-400";
-                if(percent > 75) colorClass = "bg-blue-500";
-                if(isLunas) colorClass = "bg-qurban-primary";
+                // Color Logic based on new palette
+                let colorClass = "bg-qurban-primary/30"; // Slate blue dim
+                if(percent > 25) colorClass = "bg-qurban-primary/50";
+                if(percent > 50) colorClass = "bg-qurban-primary/70";
+                if(percent > 75) colorClass = "bg-qurban-primary";
+                if(isLunas) colorClass = "bg-qurban-accent"; // Magenta LUNAS
 
                 const stripeClass = (!isLunas && percent > 0) ? "progress-stripe" : "";
 
                 const html = `
-                    <div class="group p-4 hover:bg-slate-50 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                    <div class="group p-4 hover:bg-white/80 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
                         
                         <!-- Mobile Layout: Header Row (No + Name + Status Icon) -->
                         <div class="col-span-1 md:col-span-5 flex items-start gap-3">
-                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center border border-slate-200">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-qurban-base text-qurban-dark font-bold text-xs flex items-center justify-center border border-qurban-primary/20">
                                 ${p.id}
                             </span>
                             <div class="flex-grow min-w-0"> <!-- min-w-0 forces truncate to work -->
-                                <p class="font-semibold text-slate-800 text-sm md:text-base break-words leading-tight">
+                                <p class="font-semibold text-qurban-dark text-sm md:text-base break-words leading-tight group-hover:text-qurban-accent transition-colors">
                                     ${p.name}
                                 </p>
                                 <!-- Mobile Only Amount -->
                                 <div class="md:hidden mt-1 flex justify-between items-end">
-                                    <span class="font-mono text-sm font-bold ${isLunas ? 'text-qurban-primary' : 'text-slate-600'}">
+                                    <span class="font-mono text-sm font-bold ${isLunas ? 'text-qurban-accent' : 'text-qurban-primary'}">
                                         ${formatRupiah(p.deposited)}
                                     </span>
                                     ${isLunas 
-                                        ? `<span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold">LUNAS</span>` 
-                                        : `<span class="text-[10px] text-slate-400">${Math.floor(percent)}%</span>`
+                                        ? `<span class="bg-qurban-accent/10 text-qurban-accent border border-qurban-accent/20 text-[10px] px-2 py-0.5 rounded-full font-bold">LUNAS</span>` 
+                                        : `<span class="text-[10px] text-qurban-primary/70">${Math.floor(percent)}%</span>`
                                     }
                                 </div>
                             </div>
@@ -560,12 +485,12 @@
 
                         <!-- Desktop Amount -->
                         <div class="hidden md:block col-span-3 text-right">
-                            <span class="font-mono font-bold text-slate-700 block">${formatRupiah(p.deposited)}</span>
+                            <span class="font-mono font-bold ${isLunas ? 'text-qurban-accent' : 'text-qurban-dark'} block">${formatRupiah(p.deposited)}</span>
                         </div>
 
                         <!-- Progress Bar (Full width on Mobile) -->
                         <div class="col-span-1 md:col-span-3 w-full">
-                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden shadow-inner border border-slate-100">
+                            <div class="w-full bg-qurban-base rounded-full h-2.5 overflow-hidden shadow-inner border border-qurban-primary/10">
                                 <div class="${colorClass} ${stripeClass} h-full rounded-full transition-all duration-1000 ease-out" style="width: ${percent}%"></div>
                             </div>
                         </div>
@@ -573,8 +498,8 @@
                         <!-- Desktop Status -->
                         <div class="hidden md:block col-span-1 text-center">
                             ${isLunas 
-                                ? `<span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold inline-flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> LUNAS</span>`
-                                : `<i class="fa-regular fa-circle text-slate-300"></i>`
+                                ? `<span class="bg-qurban-accent/10 text-qurban-accent border border-qurban-accent/20 text-[10px] px-2 py-1 rounded-full font-bold inline-flex items-center gap-1 shadow-sm"><i class="fa-solid fa-circle-check"></i> LUNAS</span>`
+                                : `<i class="fa-regular fa-circle text-qurban-primary/30"></i>`
                             }
                         </div>
                     </div>
@@ -671,6 +596,3 @@
     </script>
 </body>
 </html>
-
-
-```
