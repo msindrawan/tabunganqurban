@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Dashboard Tabungan Qurban Perumahan Puri Hijau 2026">
-    <title>Tabungan Qurban Puri Hijau 2026</title>
+    <meta name="description" content="Dashboard Tabungan Qurban Perumahan Puri Hijau 2027">
+    <title>Tabungan Qurban Puri Hijau 2027</title>
     
     <!-- CDN Libraries (Tailwind & Chart.js) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -89,7 +89,7 @@
                 </div>
                 <div class="leading-tight">
                     <h1 class="font-bold text-lg tracking-tight">Tabungan Qurban</h1>
-                    <p class="text-[10px] text-qurban-light uppercase tracking-wider font-semibold">Puri Hijau 2026</p>
+                    <p class="text-[10px] text-qurban-light uppercase tracking-wider font-semibold">Puri Hijau 2027</p>
                 </div>
             </div>
             
@@ -111,7 +111,7 @@
         
         <div class="container mx-auto text-center relative z-10">
             <h2 class="text-sm font-semibold uppercase tracking-widest text-qurban-light mb-1">Menuju Idul Adha 1447 H</h2>
-            <p class="text-xs opacity-75 mb-6">Target: 26 Mei 2026</p>
+            <p class="text-xs opacity-75 mb-6">Target: 16 Mei 2027</p>
 
             <!-- Countdown Grid -->
             <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto px-2">
@@ -353,7 +353,7 @@
     <!-- Footer -->
     <footer class="mt-auto bg-white border-t border-slate-200 py-6">
         <div class="container mx-auto px-4 text-center">
-            <p class="text-sm font-semibold text-qurban-primary">Tabungan Qurban Puri Hijau 2026</p>
+            <p class="text-sm font-semibold text-qurban-primary">Tabungan Qurban Puri Hijau 2027</p>
             <p class="text-xs text-slate-400 mt-1">
                 Dikembangkan oleh <span class="font-bold text-slate-600">Ayah Syathir</span>
             </p>
@@ -365,7 +365,7 @@
     <script>
         // --- KONFIGURASI UTAMA ---
         const TARGET_PER_PERSON = 3200000;
-        const TARGET_DATE = new Date("May 26, 2026 00:00:00").getTime();
+        const TARGET_DATE = new Date("May 26, 2027 00:00:00").getTime();
 
         // --- DATA PESERTA ---
         const participants = [
@@ -631,7 +631,7 @@
                 mimeType = "text/csv;charset=utf-8;";
                 filename = "Data_Tabungan_Qurban.csv";
             } else if (type === 'txt') {
-                content = "DATA TABUNGAN QURBAN PURI HIJAU 2026\n";
+                content = "DATA TABUNGAN QURBAN PURI HIJAU 2027\n";
                 content += "====================================\n\n";
                 dataToExport.forEach(p => {
                     content += `${p.id}. ${p.name} - Rp ${p.deposited.toLocaleString('id-ID')}\n`;
