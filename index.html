@@ -218,8 +218,11 @@
                             <i class="fa-solid fa-chevron-down absolute right-3.5 top-3.5 text-qurban-primary/60 text-xs pointer-events-none"></i>
                         </div>
 
-                        <!-- Export Buttons -->
+                        <!-- Export & Refresh Buttons -->
                         <div class="flex gap-2 justify-end">
+                            <button onclick="fetchSpreadsheetData()" class="bg-qurban-accent hover:bg-pink-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm" title="Refresh Data">
+                                <i class="fa-solid fa-sync-alt"></i> Refresh
+                            </button>
                             <button onclick="exportData('csv')" class="bg-qurban-primary hover:bg-qurban-dark text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm" title="Export ke CSV">
                                 <i class="fa-solid fa-file-csv"></i> CSV
                             </button>
@@ -247,7 +250,7 @@
 
             <!-- Rincian Tabungan Hyperlink -->
             <div class="p-4 bg-qurban-primary/5 border-t border-qurban-primary/10 text-center">
-                <a href="https://docs.google.com/spreadsheets/d/1rmHUgrgaEVKrH_GNal82LeqShzWhoU-gd2eYHkxz-Zg/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-qurban-primary hover:text-qurban-accent hover:underline transition-all">
+                <a href="https://docs.google.com/spreadsheets/d/1oTlx5olG-OEQVW_aestVvcYpdIt4Kn6e_MdgEb1TFGE/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-qurban-primary hover:text-qurban-accent hover:underline transition-all">
                     <i class="fa-solid fa-file-excel"></i> Lihat Rincian Tabungan Lengkap (Excel)
                 </a>
             </div>
@@ -298,6 +301,54 @@
                    <span><span class="font-semibold text-qurban-dark">Alamat:</span> Perumahan Puri Hijau, Jl. Pulau Singkep 7 Sukabumi Bandar Lampung</span>
                </p>
             </div>
+
+            <!-- Aplikasi Lainnya -->
+            <div class="mt-6 pt-5 border-t border-qurban-primary/10">
+                <h4 class="font-bold text-qurban-dark text-sm mb-4 flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-qurban-primary"></i> Aplikasi Lainnya dari Pengembang
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-left">
+                    <!-- App 1 -->
+                    <a href="https://kalkulatorsyariah.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-white/60 hover:bg-white border border-transparent hover:border-qurban-primary/20 hover:shadow-md transition-all group">
+                        <div class="w-8 h-8 rounded-full bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-scale-balanced text-xs"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors">Kalkulator Talak, Iddah & Hadhanah</span>
+                    </a>
+                    
+                    <!-- App 2 -->
+                    <a href="https://hitungzakat.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-white/60 hover:bg-white border border-transparent hover:border-qurban-primary/20 hover:shadow-md transition-all group">
+                        <div class="w-8 h-8 rounded-full bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-hand-holding-dollar text-xs"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors">Hitung Zakat Maal</span>
+                    </a>
+
+                    <!-- App 3 -->
+                    <a href="https://bagihasil-43q.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-white/60 hover:bg-white border border-transparent hover:border-qurban-primary/20 hover:shadow-md transition-all group">
+                        <div class="w-8 h-8 rounded-full bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-handshake text-xs"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors">Kalkulator Mudharabah & Musyarakah</span>
+                    </a>
+
+                    <!-- App 4 -->
+                    <a href="https://hitungwarisku.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-white/60 hover:bg-white border border-transparent hover:border-qurban-primary/20 hover:shadow-md transition-all group">
+                        <div class="w-8 h-8 rounded-full bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-users-between-lines text-xs"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors">Kalkulator Waris</span>
+                    </a>
+
+                    <!-- App 5 -->
+                    <a href="https://msindrawan.github.io/jamsholat/" target="_blank" class="flex items-center gap-3 p-3 rounded-lg bg-white/60 hover:bg-white border border-transparent hover:border-qurban-primary/20 hover:shadow-md transition-all group md:col-span-2 lg:col-span-1">
+                        <div class="w-8 h-8 rounded-full bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-colors shrink-0">
+                            <i class="fa-solid fa-clock text-xs"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors">Jam Sholat Wilayah Lampung</span>
+                    </a>
+                </div>
+            </div>
         </div>
 
     </main>
@@ -320,16 +371,87 @@
         const TARGET_DATE = new Date("May 26, 2027 00:00:00").getTime();
 
         // --- DATA PESERTA ---
-        const participants = [
-            // KELOMPOK 1 (Data Sampel)
-            { id: 1, name: "Ahmad Fauzi", deposited: 1500000 },
-            { id: 2, name: "Budi Santoso", deposited: 3500000 },
-            { id: 3, name: "Citra Lestari", deposited: 500000 },
-            { id: 4, name: "Deni Pratama", deposited: 2750000 },
-            { id: 5, name: "Eko Wahyudi", deposited: 0 },
-            { id: 6, name: "Fatimah Zahra", deposited: 3500000 },
-            { id: 7, name: "Gilang Ramadhan", deposited: 1200000 }
-        ];
+        let participants = [];
+
+        // --- GOOGLE SHEETS FETCH ---
+        const SHEET_ID = '1oTlx5olG-OEQVW_aestVvcYpdIt4Kn6e_MdgEb1TFGE';
+        const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&tq=${encodeURIComponent('SELECT B, C WHERE B IS NOT NULL')}`;
+
+        async function fetchSpreadsheetData() {
+            const container = document.getElementById("participant-list");
+            container.innerHTML = `<div class="p-8 text-center text-qurban-primary"><i class="fa-solid fa-spinner fa-spin text-2xl mb-3"></i><br><span class="text-sm font-semibold">Mengambil data dari Spreadsheet...</span></div>`;
+            
+            try {
+                // Bypass cache Browser & Google agar selalu menarik data terbaru
+                const urlToFetch = `${SHEET_URL}&_=${new Date().getTime()}`;
+                const response = await fetch(urlToFetch, { cache: "no-store" });
+                if (!response.ok) throw new Error("Network/CORS error");
+                
+                const text = await response.text();
+                
+                // Ekstrak JSON dari response Google Viz API
+                const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S\w]+)\);/);
+                
+                if (jsonMatch && jsonMatch[1]) {
+                    const data = JSON.parse(jsonMatch[1]);
+                    const rows = data.table.rows;
+                    
+                    let fetchedParticipants = rows.map((row) => {
+                        let nama = row.c[0] ? row.c[0].v : 'Tanpa Nama';
+                        let nominalRaw = row.c[1] ? row.c[1].v : 0;
+                        
+                        // Konversi nominal (bersihkan dari "Rp", titik, spasi, dsb jika di format teks)
+                        let nominal = typeof nominalRaw === 'number' 
+                            ? nominalRaw 
+                            : parseInt(nominalRaw.toString().replace(/[^0-9]/g, '')) || 0;
+                        
+                        return { id: 0, name: nama, deposited: nominal };
+                    });
+                    
+                    // Buang baris header dari pembacaan (misal berisi text "Nama")
+                    fetchedParticipants = fetchedParticipants.filter(p => !p.name.toLowerCase().includes('nama peserta') && p.name.toLowerCase() !== 'nama' && p.name.toLowerCase() !== 'nama lengkap');
+                    
+                    // Update ID agar berurutan dengan rapi 1, 2, 3...
+                    fetchedParticipants.forEach((p, index) => { p.id = index + 1; });
+                    
+                    participants = fetchedParticipants;
+                    
+                    // Render ke tabel dan re-init chart
+                    applyFiltersAndSort(); 
+                } else {
+                    throw new Error("Format data tidak sesuai");
+                }
+            } catch (error) {
+                // Diubah menjadi console.warn agar tidak menyebabkan app crash di environment tertentu
+                console.warn('Gagal membaca Spreadsheet. Pastikan di set ke "Siapa saja yang memiliki link".', error);
+                
+                // 1. Muat Data Simulasi sebagai cadangan
+                participants = [
+                    { id: 1, name: "Ahmad Fauzi (Data Simulasi)", deposited: 1500000 },
+                    { id: 2, name: "Budi Santoso (Data Simulasi)", deposited: 3500000 },
+                    { id: 3, name: "Citra Lestari (Data Simulasi)", deposited: 500000 },
+                    { id: 4, name: "Deni Pratama (Data Simulasi)", deposited: 2750000 },
+                    { id: 5, name: "Fatimah Zahra (Data Simulasi)", deposited: 3500000 }
+                ];
+                
+                // 2. Terapkan render ulang tabel
+                applyFiltersAndSort();
+
+                // 3. Sisipkan Banner Peringatan di urutan teratas
+                const warningBanner = document.createElement('div');
+                warningBanner.className = "bg-qurban-accent/10 border-l-4 border-qurban-accent p-4 border-b border-qurban-primary/10";
+                warningBanner.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-triangle-exclamation text-qurban-accent text-lg mr-3"></i>
+                        <div class="text-left">
+                            <p class="text-xs font-bold text-qurban-accent">Akses Ditolak: Gagal Terhubung ke Spreadsheet Asli</p>
+                            <p class="text-[10px] text-qurban-dark/80 mt-0.5">Ubah pengaturan berbagi di Google Sheet Anda menjadi <strong>"Siapa saja yang memiliki link" (Viewer)</strong> agar data asli Anda bisa muncul. Saat ini menampilkan data simulasi.</p>
+                        </div>
+                    </div>
+                `;
+                container.prepend(warningBanner);
+            }
+        }
 
         // --- STATE FILTER & SORT ---
         let currentSearchQuery = "";
@@ -592,7 +714,7 @@
         });
 
         // Start (Jalankan pertama kali)
-        applyFiltersAndSort();
+        fetchSpreadsheetData();
     </script>
 </body>
 </html>
