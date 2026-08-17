@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Dashboard Tabungan Qurban Perumahan Puri Hijau 2027">
+    <meta name="description" content="Dashboard Realtime Tabungan Qurban Perumahan Puri Hijau 2027">
     <title>Tabungan Qurban Puri Hijau 2027</title>
     
     <!-- CDN Libraries (Tailwind & Chart.js) -->
@@ -11,62 +11,78 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Tailwind Config -->
+    <!-- Tailwind Config (Sift Dark Theme Colors) -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        qurban: {
-                            base: '#E2E2D2',     // Beige (Background)
-                            primary: '#243447',  // Slate Blue (Secondary elements, hero)
-                            dark: '#141D26',     // Navy Dark (Header, text)
-                            accent: '#C51F5D',   // Magenta (Highlights, LUNAS, Target)
+                        sift: {
+                            bg: '#090C0D',
+                            card: '#111618',
+                            cardHover: '#171E22',
+                            border: '#20292D',
+                            borderBright: '#2E3B41',
+                            neon: '#9FEF00',
+                            neonDark: '#7EC200',
+                            neonGlow: 'rgba(159, 239, 0, 0.15)',
+                            textMain: '#F1F5F9',
+                            textMuted: '#8A99A8'
                         }
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                         arabic: ['"Amiri"', 'serif'],
                     },
                     boxShadow: {
-                        'glass': '0 8px 32px 0 rgba(20, 29, 38, 0.08)',
-                        'glass-hover': '0 16px 40px 0 rgba(197, 31, 93, 0.15)',
+                        'neon-glow': '0 0 25px -5px rgba(159, 239, 0, 0.25)',
+                        'neon-pill': '0 0 15px 0 rgba(159, 239, 0, 0.35)',
+                        'card-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
                     }
                 }
             }
         }
     </script>
 
-    <!-- Custom CSS & Animations -->
+    <!-- Custom CSS & Sift Aesthetic Styling -->
     <style>
         body {
-            background-color: #E2E2D2;
-            background-image: radial-gradient(#243447 0.6px, transparent 0.6px), radial-gradient(#243447 0.6px, #E2E2D2 0.6px);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
+            background-color: #090C0D;
+            color: #F1F5F9;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(159, 239, 0, 0.06) 0%, transparent 60%),
+                radial-gradient(rgba(32, 41, 45, 0.4) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px;
+            background-position: 0 0, 0 0;
             -webkit-tap-highlight-color: transparent;
         }
-        
-        /* Glassmorphism Effect */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.88);
+
+        /* Glassmorphism Dark Card */
+        .sift-card {
+            background: rgba(17, 22, 24, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #20292D;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .glass-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 36px 0 rgba(20, 29, 38, 0.12);
+        .sift-card:hover {
+            border-color: rgba(159, 239, 0, 0.35);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px 0 rgba(159, 239, 0, 0.1);
         }
 
-        /* Animated Progress Bar Striping */
+        .neon-border-glow {
+            box-shadow: inset 0 0 0 1px rgba(159, 239, 0, 0.3), 0 0 20px rgba(159, 239, 0, 0.15);
+        }
+
+        /* Progress Bar Animation */
         .progress-stripe {
-            background-image: linear-gradient(45deg,rgba(255,255,255,.2) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.2) 75%,transparent 75%,transparent);
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
             background-size: 1rem 1rem;
             animation: stripe-animate 1s linear infinite;
         }
@@ -76,235 +92,317 @@
             to { background-position: 0 0; }
         }
 
-        /* Custom Keyframe Animations */
-        @keyframes float-slow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-
-        @keyframes pulse-subtle {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.85; transform: scale(0.98); }
-        }
-
-        @keyframes spin-once {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .animate-float {
-            animation: float-slow 4s ease-in-out infinite;
-        }
-
-        .animate-pulse-subtle {
-            animation: pulse-subtle 2.5s ease-in-out infinite;
-        }
-
-        .hover-spin-icon:hover i {
-            animation: spin-once 0.6s ease-in-out;
-        }
-
-        /* Smooth Scrolling & Custom Scrollbar */
-        html { scroll-behavior: smooth; }
-
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #E2E2D2;
+            background: #090C0D;
         }
         ::-webkit-scrollbar-thumb {
-            background: #243447;
-            border-radius: 4px;
+            background: #20292D;
+            border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #C51F5D;
-        }
-
-        @media (max-width: 640px) {
-            .container { padding-left: 1rem; padding-right: 1rem; }
+            background: #9FEF00;
         }
     </style>
 </head>
-<body class="text-qurban-dark font-sans min-h-screen flex flex-col selection:bg-qurban-accent selection:text-white">
+<body class="font-sans min-h-screen flex flex-col selection:bg-sift-neon selection:text-sift-bg">
 
-    <!-- Header -->
-    <header class="bg-qurban-dark/95 text-qurban-base shadow-xl sticky top-0 z-50 backdrop-blur-md border-b border-white/10 transition-all">
-        <div class="container mx-auto py-3 flex justify-between items-center px-4 md:px-0">
-            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                <div class="bg-qurban-accent text-white p-2 rounded-xl w-10 h-10 flex items-center justify-center shadow-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                    <i class="fa-solid fa-kaaba text-lg"></i>
+    <!-- Fixed Modern Tech Navbar -->
+    <header class="bg-sift-bg/80 sticky top-0 z-50 backdrop-blur-xl border-b border-sift-border/80">
+        <div class="container mx-auto py-3 sm:py-3.5 px-4 md:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sift-neon/10 border border-sift-neon/30 flex items-center justify-center text-sift-neon group-hover:bg-sift-neon group-hover:text-sift-bg transition-all duration-300 shadow-neon-pill shrink-0">
+                    <i class="fa-solid fa-kaaba text-sm sm:text-base"></i>
                 </div>
-                <div class="leading-tight">
-                    <h1 class="font-bold text-lg tracking-tight text-white group-hover:text-qurban-accent transition-colors">Tabungan Qurban</h1>
-                    <p class="text-[10px] text-qurban-base uppercase tracking-wider font-semibold opacity-80">Puri Hijau 2027</p>
+                <div class="leading-none">
+                    <div class="flex items-center gap-1 sm:gap-1.5">
+                        <span class="font-black text-sm sm:text-base tracking-tight text-white">Qurban</span>
+                        <span class="text-sift-neon font-black text-sm sm:text-base">2027</span>
+                    </div>
+                    <p class="text-[9px] sm:text-[10px] text-sift-textMuted font-mono tracking-widest uppercase mt-0.5">Puri Hijau Tech</p>
                 </div>
             </div>
-            
-            <!-- Ayat Arabic Badge -->
-            <div class="hidden md:flex items-center gap-2 bg-white/5 px-4 py-1.5 rounded-full border border-white/10 hover:border-qurban-accent/50 transition-all">
-                <span class="text-xs text-qurban-base/70">QS. Al-Kausar: 2</span>
-                <p class="font-arabic text-xl text-qurban-accent drop-shadow-sm font-bold">فَصَلِّ لِرَبِّكَ وَانْحَرْ</p>
-            </div>
-            
-            <!-- Mobile Icon -->
-            <div class="md:hidden text-qurban-accent animate-pulse">
-                <i class="fa-solid fa-mosque text-lg"></i>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-sift-textMuted">
+                <a href="#stats-section" class="hover:text-sift-neon transition-colors">Ringkasan</a>
+                <a href="#charts-section" class="hover:text-sift-neon transition-colors">Grafik</a>
+                <a href="#data-section" class="hover:text-sift-neon transition-colors">Data Peserta</a>
+                <a href="#info-section" class="hover:text-sift-neon transition-colors">Informasi</a>
+            </nav>
+
+            <!-- Quran Verse & Quick Action -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="hidden lg:flex items-center gap-2 bg-sift-card px-3.5 py-1.5 rounded-full border border-sift-border">
+                    <span class="font-arabic text-lg text-sift-neon">فَصَلِّ لِرَبِّكَ وَانْحَرْ</span>
+                </div>
+                <a href="https://wa.me/6285669669222" target="_blank" class="bg-sift-neon hover:bg-sift-neonDark text-sift-bg text-[11px] sm:text-xs font-bold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 sm:gap-2 shadow-neon-pill hover:scale-105 shrink-0">
+                    <span>DAFTAR</span>
+                    <i class="fa-solid fa-arrow-right text-[9px] sm:text-[10px]"></i>
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero / Countdown -->
-    <section class="bg-gradient-to-b from-qurban-primary to-qurban-dark text-white py-8 relative overflow-hidden rounded-b-[2.5rem] shadow-2xl mb-8 px-4 md:px-0 border-b-4 border-qurban-accent/40">
-        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
-        
-        <!-- Subtle Animated Glowing Orbs -->
-        <div class="absolute -top-10 -left-10 w-40 h-40 bg-qurban-accent/20 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
-        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-qurban-base/10 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+    <!-- Hero Section (Sift Hero Style) -->
+    <section class="relative py-8 sm:py-12 md:py-16 overflow-hidden border-b border-sift-border">
+        <!-- Glow Orbs -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-sift-neon/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div class="container mx-auto text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-qurban-base text-xs font-medium mb-3 backdrop-blur-sm border border-white/10">
-                <i class="fa-solid fa-calendar-check text-qurban-accent"></i>
-                <span>Menuju Idul Adha 1447 H</span>
-            </div>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-1 tracking-tight">Target Pelaksanaan Qurban</h2>
-            <p class="text-xs text-qurban-base/80 mb-6 font-mono">16 Mei 2027 (Estimasi Hari H)</p>
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Hero Left Column -->
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-sift-card border border-sift-border text-[11px] sm:text-xs font-mono text-sift-neon">
+                        <span class="w-2 h-2 rounded-full bg-sift-neon animate-ping"></span>
+                        <span>MONITORING REALTIME TABUNGAN</span>
+                    </div>
 
-            <!-- Countdown Grid -->
-            <div class="grid grid-cols-4 gap-2.5 max-w-md mx-auto px-2">
-                <div class="bg-qurban-dark/60 backdrop-blur-md rounded-2xl p-3 border border-white/10 shadow-lg hover:border-qurban-accent/60 hover:scale-105 transition-all duration-300 group">
-                    <span id="days" class="block text-2xl md:text-4xl font-black text-qurban-accent group-hover:scale-110 transition-transform">00</span>
-                    <span class="text-[10px] uppercase tracking-wider font-bold text-qurban-base/80">Hari</span>
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.15] sm:leading-[1.1]">
+                        Keputusan Tepat, <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sift-neon via-emerald-300 to-white">Qurban Terencana.</span>
+                    </h1>
+
+                    <p class="text-xs sm:text-sm md:text-base text-sift-textMuted max-w-xl font-normal leading-relaxed">
+                        Pantau progres tabungan qurban Warga Perumahan Puri Hijau secara otomatis, transparan, dan terstruktur menuju Hari Raya Idul Adha 1447 H.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+                        <a href="#data-section" class="w-full sm:w-auto text-center bg-sift-neon hover:bg-sift-neonDark text-sift-bg font-extrabold text-xs px-5 sm:px-6 py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-neon-glow hover:scale-105">
+                            <span>LIHAT DATA PESERTA</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </a>
+                        <a href="https://docs.google.com/spreadsheets/d/1oTlx5olG-OEQVW_aestVvcYpdIt4Kn6e_MdgEb1TFGE/edit?usp=sharing" target="_blank" class="w-full sm:w-auto text-center bg-sift-card hover:bg-sift-cardHover border border-sift-border text-white font-bold text-xs px-5 sm:px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                            <span>SUMBER GOOGLE SHEET</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 sm:pt-6 border-t border-sift-border/60 max-w-lg">
+                        <div>
+                            <p class="text-lg sm:text-2xl font-black text-white font-mono">100%</p>
+                            <p class="text-[10px] sm:text-[11px] text-sift-textMuted font-medium leading-tight">Transparan</p>
+                        </div>
+                        <div>
+                            <p class="text-lg sm:text-2xl font-black text-sift-neon font-mono">2027</p>
+                            <p class="text-[10px] sm:text-[11px] text-sift-textMuted font-medium leading-tight">Target Pelaksanaan</p>
+                        </div>
+                        <div>
+                            <p class="text-lg sm:text-2xl font-black text-white font-mono">Auto</p>
+                            <p class="text-[10px] sm:text-[11px] text-sift-textMuted font-medium leading-tight">Sync Spreadsheet</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-qurban-dark/60 backdrop-blur-md rounded-2xl p-3 border border-white/10 shadow-lg hover:border-qurban-accent/60 hover:scale-105 transition-all duration-300 group">
-                    <span id="hours" class="block text-2xl md:text-4xl font-black text-white group-hover:scale-110 transition-transform">00</span>
-                    <span class="text-[10px] uppercase tracking-wider font-bold text-qurban-base/80">Jam</span>
+
+                <!-- Hero Right Column (Sift Live Terminal / Countdown Widget) -->
+                <div class="lg:col-span-5">
+                    <div class="sift-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden border-sift-border shadow-card-dark">
+                        <!-- Top Terminal Header -->
+                        <div class="flex items-center justify-between pb-3 sm:pb-4 mb-4 sm:mb-5 border-b border-sift-border/80">
+                            <div class="flex items-center gap-1.5 sm:gap-2">
+                                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 inline-block"></span>
+                                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500/80 inline-block"></span>
+                                <span class="text-[10px] sm:text-[11px] font-mono text-sift-textMuted ml-1 sm:ml-2 truncate max-w-[120px] sm:max-w-none">target-iduladha.app</span>
+                            </div>
+                            <span class="bg-sift-neon/10 text-sift-neon text-[9px] sm:text-[10px] font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-bold border border-sift-neon/20 shrink-0">
+                                • LIVE PULSE
+                            </span>
+                        </div>
+
+                        <!-- Target Title -->
+                        <div class="text-center mb-4 sm:mb-6">
+                            <span class="text-[10px] sm:text-xs text-sift-textMuted font-mono uppercase tracking-widest block mb-1">Target Hari H</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white">16 Mei 2027 (10 Dzulhijjah 1447 H)</h3>
+                        </div>
+
+                        <!-- Countdown Clock (Neon Modern) -->
+                        <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 mb-4 sm:mb-6">
+                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                                <span id="days" class="block text-xl sm:text-3xl font-black text-sift-neon font-mono">00</span>
+                                <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Hari</span>
+                            </div>
+                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                                <span id="hours" class="block text-xl sm:text-3xl font-black text-white font-mono">00</span>
+                                <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Jam</span>
+                            </div>
+                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                                <span id="minutes" class="block text-xl sm:text-3xl font-black text-white font-mono">00</span>
+                                <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Menit</span>
+                            </div>
+                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                                <span id="seconds" class="block text-xl sm:text-3xl font-black text-sift-neon font-mono">00</span>
+                                <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Detik</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Status Card -->
+                        <div class="bg-sift-bg/60 border border-sift-border/80 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center justify-between text-xs gap-2">
+                            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-sift-neon/10 text-sift-neon flex items-center justify-center font-bold shrink-0">
+                                    <i class="fa-solid fa-bullseye text-xs sm:text-sm"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-bold text-white text-xs truncate">Target per Orang</p>
+                                    <p class="text-[10px] sm:text-[11px] text-sift-textMuted truncate">1 Ekor / Bagian Sapi</p>
+                                </div>
+                            </div>
+                            <span class="font-mono font-bold text-sift-neon text-xs sm:text-sm shrink-0">Rp 3.500.000</span>
+                        </div>
+
+                    </div>
                 </div>
-                <div class="bg-qurban-dark/60 backdrop-blur-md rounded-2xl p-3 border border-white/10 shadow-lg hover:border-qurban-accent/60 hover:scale-105 transition-all duration-300 group">
-                    <span id="minutes" class="block text-2xl md:text-4xl font-black text-white group-hover:scale-110 transition-transform">00</span>
-                    <span class="text-[10px] uppercase tracking-wider font-bold text-qurban-base/80">Menit</span>
-                </div>
-                <div class="bg-qurban-dark/60 backdrop-blur-md rounded-2xl p-3 border border-white/10 shadow-lg hover:border-qurban-accent/60 hover:scale-105 transition-all duration-300 group">
-                    <span id="seconds" class="block text-2xl md:text-4xl font-black text-qurban-accent group-hover:scale-110 transition-transform">00</span>
-                    <span class="text-[10px] uppercase tracking-wider font-bold text-qurban-base/80">Detik</span>
-                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="container mx-auto pb-20 flex-grow px-4 md:px-0">
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 md:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10 flex-grow">
         
-        <!-- Summary Stats (Interactive Hover Cards) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div class="glass-card p-5 rounded-2xl flex items-center justify-between border-l-8 border-qurban-primary group cursor-default">
+        <!-- Summary Stats Section (Optimized Alignment & Layout) -->
+        <section id="stats-section" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Card 1 -->
+            <div class="sift-card p-4 sm:p-6 rounded-2xl relative overflow-hidden group flex flex-col justify-between">
                 <div>
-                    <p class="text-qurban-primary text-xs font-bold uppercase tracking-wider">Total Peserta</p>
-                    <p id="total-participants" class="text-3xl font-extrabold text-qurban-dark mt-1 group-hover:text-qurban-primary transition-colors">0</p>
-                    <span class="text-[10px] text-qurban-dark/60 font-medium">Orang terdaftar</span>
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <span class="text-xs font-mono font-semibold text-sift-textMuted uppercase tracking-wider truncate">Total Peserta</span>
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sift-border/60 text-sift-neon flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                        <h3 id="total-participants" class="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight break-all">0</h3>
+                        <span class="text-xs text-sift-textMuted font-medium">Orang Terdaftar</span>
+                    </div>
                 </div>
-                <div class="w-12 h-12 rounded-2xl bg-qurban-primary/10 flex items-center justify-center text-qurban-primary text-xl group-hover:bg-qurban-primary group-hover:text-white group-hover:rotate-12 transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-users"></i>
+                <div class="mt-4 pt-2.5 border-t border-sift-border/40 text-[11px] text-sift-neon flex items-center gap-1.5 font-mono truncate">
+                    <i class="fa-solid fa-circle-check text-[9px] shrink-0"></i> 
+                    <span class="truncate">Synchronized with Sheets</span>
                 </div>
             </div>
 
-            <div class="glass-card p-5 rounded-2xl flex items-center justify-between border-l-8 border-qurban-accent group cursor-default">
+            <!-- Card 2 -->
+            <div class="sift-card p-4 sm:p-6 rounded-2xl relative overflow-hidden group border-sift-neon/30 flex flex-col justify-between">
                 <div>
-                    <p class="text-qurban-accent text-xs font-bold uppercase tracking-wider">Total Terkumpul</p>
-                    <p id="total-collected" class="text-3xl font-extrabold text-qurban-dark mt-1 group-hover:text-qurban-accent transition-colors">Rp 0</p>
-                    <span class="text-[10px] text-qurban-dark/60 font-medium">Akumulasi tabungan</span>
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <span class="text-xs font-mono font-semibold text-sift-neon uppercase tracking-wider truncate">Total Terkumpul</span>
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sift-neon/10 text-sift-neon flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                        <h3 id="total-collected" class="text-2xl sm:text-3xl font-black text-sift-neon font-mono tracking-tight break-all">Rp 0</h3>
+                    </div>
                 </div>
-                <div class="w-12 h-12 rounded-2xl bg-qurban-accent/10 flex items-center justify-center text-qurban-accent text-xl group-hover:bg-qurban-accent group-hover:text-white group-hover:rotate-12 transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-wallet"></i>
+                <div class="mt-4 pt-2.5 border-t border-sift-border/40 text-[11px] text-sift-textMuted flex items-center gap-1.5 font-mono truncate">
+                    <i class="fa-solid fa-arrow-trend-up text-sift-neon shrink-0"></i> 
+                    <span class="truncate">Saldo Kas Tabungan</span>
                 </div>
             </div>
-            
-            <div class="glass-card p-5 rounded-2xl flex items-center justify-between border-l-8 border-qurban-dark group cursor-default">
-                <div>
-                    <p class="text-qurban-dark/70 text-xs font-bold uppercase tracking-wider">Target per Orang</p>
-                    <p class="text-2xl md:text-3xl font-extrabold text-qurban-dark mt-1">Rp 3.500.000</p>
-                    <span class="text-[10px] text-qurban-dark/60 font-medium">Standard 1 Ekor/Bagian</span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-qurban-dark/10 flex items-center justify-center text-qurban-dark text-xl group-hover:bg-qurban-dark group-hover:text-white group-hover:rotate-12 transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-bullseye"></i>
-                </div>
-            </div>
-        </div>
 
-        <!-- Charts Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <div class="glass-card p-6 rounded-2xl shadow-glass">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-bold text-qurban-dark text-base flex items-center gap-2">
-                        <i class="fa-solid fa-chart-pie text-qurban-primary"></i> Progres Keseluruhan Target
-                    </h3>
-                    <span class="text-[11px] font-semibold bg-qurban-primary/10 text-qurban-primary px-2.5 py-1 rounded-full">Realtime</span>
+            <!-- Card 3 -->
+            <div class="sift-card p-4 sm:p-6 rounded-2xl relative overflow-hidden group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <span class="text-xs font-mono font-semibold text-sift-textMuted uppercase tracking-wider truncate">Target Nominal</span>
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sift-border/60 text-white flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:bg-white group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                        <h3 class="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight break-all">Rp 3.500.000</h3>
+                    </div>
                 </div>
-                <div class="relative h-52 w-full">
+                <div class="mt-4 pt-2.5 border-t border-sift-border/40 text-[11px] text-sift-textMuted font-mono truncate">
+                    <span class="truncate">Per Anggota / Peserta</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid Section -->
+        <section id="charts-section" class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+            <div class="sift-card p-4 sm:p-6 rounded-2xl">
+                <div class="flex items-center justify-between mb-4 sm:mb-6 gap-2">
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base">Progres Keseluruhan Target</h3>
+                        <p class="text-[11px] sm:text-xs text-sift-textMuted mt-0.5">Persentase ketercapaian total tabungan</p>
+                    </div>
+                    <span class="bg-sift-neon/10 text-sift-neon text-[9px] sm:text-[10px] font-mono px-2.5 py-1 rounded-full font-bold shrink-0">ANALYSIS</span>
+                </div>
+                <div class="relative h-48 sm:h-56 w-full">
                     <canvas id="overallChart"></canvas>
                 </div>
             </div>
-            <div class="glass-card p-6 rounded-2xl shadow-glass">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-bold text-qurban-dark text-base flex items-center gap-2">
-                        <i class="fa-solid fa-trophy text-qurban-accent"></i> 5 Penabung Tertinggi
-                    </h3>
-                    <span class="text-[11px] font-semibold bg-qurban-accent/10 text-qurban-accent px-2.5 py-1 rounded-full">Top Leaders</span>
+
+            <div class="sift-card p-4 sm:p-6 rounded-2xl">
+                <div class="flex items-center justify-between mb-4 sm:mb-6 gap-2">
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base">5 Penabung Tertinggi</h3>
+                        <p class="text-[11px] sm:text-xs text-sift-textMuted mt-0.5">Peringkat jumlah saldo terakumulasi</p>
+                    </div>
+                    <span class="bg-sift-neon/10 text-sift-neon text-[9px] sm:text-[10px] font-mono px-2.5 py-1 rounded-full font-bold shrink-0">TOP SAVERS</span>
                 </div>
-                <div class="relative h-52 w-full">
+                <div class="relative h-48 sm:h-56 w-full">
                     <canvas id="topSaversChart"></canvas>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Search, Filter & Interactive List -->
-        <div class="glass-card rounded-2xl shadow-glass overflow-hidden border border-white/60">
-            <!-- Table Action Header -->
-            <div class="p-5 bg-white/70 border-b border-qurban-primary/10 sticky top-[60px] z-20 backdrop-blur-md">
+        <!-- Search, Filter & Data Peserta Table -->
+        <section id="data-section" class="sift-card rounded-2xl overflow-hidden">
+            <!-- Table Action Bar -->
+            <div class="p-4 sm:p-6 border-b border-sift-border bg-sift-card/90">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                        <h3 class="font-bold text-lg text-qurban-dark flex items-center gap-2">
-                            <i class="fa-solid fa-list-check text-qurban-primary"></i> Data Peserta Tabungan
+                        <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-sift-neon"></i> Data Peserta Tabungan
                         </h3>
-                        <p class="text-xs text-qurban-dark/60 mt-0.5">Klik pada baris peserta untuk melihat rincian kalkulasi detail.</p>
+                        <p class="text-[11px] sm:text-xs text-sift-textMuted mt-0.5">Klik baris peserta untuk melihat rincian detail kalkulasi.</p>
                     </div>
-                    
-                    <div class="flex flex-col sm:flex-row gap-2.5 flex-wrap items-stretch sm:items-center">
-                        
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 flex-wrap items-stretch sm:items-center">
                         <!-- Quick Status Filter Pills -->
-                        <div class="flex bg-qurban-primary/10 p-1 rounded-xl gap-1 text-xs font-semibold">
-                            <button onclick="setFilterStatus('all')" id="pill-all" class="px-3 py-1.5 rounded-lg transition-all bg-qurban-primary text-white shadow-sm">Semua</button>
-                            <button onclick="setFilterStatus('lunas')" id="pill-lunas" class="px-3 py-1.5 rounded-lg transition-all text-qurban-dark hover:bg-white/50">Lunas</button>
-                            <button onclick="setFilterStatus('progres')" id="pill-progres" class="px-3 py-1.5 rounded-lg transition-all text-qurban-dark hover:bg-white/50">Progres</button>
+                        <div class="flex bg-sift-bg p-1 rounded-xl border border-sift-border text-xs font-medium w-full sm:w-auto">
+                            <button onclick="setFilterStatus('all')" id="pill-all" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg transition-all bg-sift-neon text-sift-bg font-bold">Semua</button>
+                            <button onclick="setFilterStatus('lunas')" id="pill-lunas" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg transition-all text-sift-textMuted hover:text-white">Lunas</button>
+                            <button onclick="setFilterStatus('progres')" id="pill-progres" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg transition-all text-sift-textMuted hover:text-white">Progres</button>
                         </div>
 
-                        <!-- Search Input -->
+                        <!-- Search Box -->
                         <div class="relative flex-grow sm:flex-grow-0">
-                            <input type="text" id="search-input" placeholder="Cari nama..." class="w-full sm:w-44 bg-white/90 border border-qurban-primary/20 text-xs rounded-xl px-3.5 py-2 pl-9 focus:outline-none focus:ring-2 focus:ring-qurban-accent transition-all text-qurban-dark shadow-sm">
-                            <i class="fa-solid fa-search absolute left-3 top-2.5 text-qurban-primary/50 text-xs"></i>
+                            <input type="text" id="search-input" placeholder="Cari nama..." class="w-full sm:w-44 bg-sift-bg border border-sift-border text-xs rounded-xl px-3.5 py-2 pl-9 focus:outline-none focus:border-sift-neon transition-all text-white placeholder-sift-textMuted">
+                            <i class="fa-solid fa-search absolute left-3 top-2.5 text-sift-textMuted text-xs"></i>
                         </div>
 
                         <!-- Sort Dropdown -->
                         <div class="relative flex-grow sm:flex-grow-0">
-                            <select id="sort-input" class="w-full sm:w-auto bg-white/90 border border-qurban-primary/20 text-xs rounded-xl px-3.5 py-2 appearance-none focus:outline-none focus:ring-2 focus:ring-qurban-accent transition-all pr-8 cursor-pointer text-qurban-dark font-medium shadow-sm">
-                                <option value="default">Urutan No</option>
+                            <select id="sort-input" class="w-full sm:w-auto bg-sift-bg border border-sift-border text-xs rounded-xl px-3.5 py-2 appearance-none focus:outline-none focus:border-sift-neon transition-all pr-8 text-white cursor-pointer font-medium">
+                                <option value="default">Urutan Default</option>
                                 <option value="name-asc">Nama (A - Z)</option>
                                 <option value="name-desc">Nama (Z - A)</option>
                                 <option value="saldo-desc">Saldo Terbanyak</option>
                                 <option value="saldo-asc">Saldo Terkecil</option>
                             </select>
-                            <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-qurban-primary/50 text-[10px] pointer-events-none"></i>
+                            <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-sift-textMuted text-[10px] pointer-events-none"></i>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="flex gap-1.5 justify-end">
-                            <button onclick="fetchSpreadsheetData()" id="btn-refresh" class="bg-qurban-accent hover:bg-pink-700 active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm" title="Refresh Data">
-                                <i class="fa-solid fa-sync-alt transition-transform duration-500"></i> <span class="hidden sm:inline">Refresh</span>
+                        <div class="flex gap-2 justify-end">
+                            <button onclick="fetchSpreadsheetData()" id="btn-refresh" class="bg-sift-neon hover:bg-sift-neonDark text-sift-bg text-xs font-bold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-neon-pill" title="Refresh Data">
+                                <i class="fa-solid fa-rotate text-xs"></i> <span class="inline">Sync</span>
                             </button>
-                            <button onclick="exportData('csv')" class="bg-qurban-primary hover:bg-qurban-dark active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm" title="Export CSV">
+                            <button onclick="exportData('csv')" class="bg-sift-bg hover:bg-sift-border text-white border border-sift-border text-xs font-semibold px-3 py-2 rounded-xl transition-all" title="Export CSV">
                                 <i class="fa-solid fa-file-csv"></i> CSV
                             </button>
-                            <button onclick="exportData('txt')" class="bg-qurban-dark hover:bg-black active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm" title="Export TXT">
+                            <button onclick="exportData('txt')" class="bg-sift-bg hover:bg-sift-border text-white border border-sift-border text-xs font-semibold px-3 py-2 rounded-xl transition-all" title="Export TXT">
                                 <i class="fa-solid fa-file-lines"></i> TXT
                             </button>
                         </div>
@@ -312,198 +410,186 @@
                 </div>
             </div>
 
-            <!-- Header Columns (Desktop) -->
-            <div class="hidden md:grid grid-cols-12 bg-qurban-primary/5 p-3.5 text-xs font-bold text-qurban-primary uppercase tracking-wider border-b border-qurban-primary/10">
-                <div class="col-span-1 text-center">No</div>
-                <div class="col-span-4">Nama Peserta</div>
-                <div class="col-span-3 text-right">Saldo Terkumpul</div>
-                <div class="col-span-3 text-center">Progress %</div>
-                <div class="col-span-1 text-center">Status</div>
+            <!-- Desktop Table Header -->
+            <div class="hidden md:grid grid-cols-12 bg-sift-bg/80 px-6 py-3 text-[11px] font-mono font-bold text-sift-textMuted uppercase tracking-wider border-b border-sift-border">
+                <div class="col-span-1">NO</div>
+                <div class="col-span-4">NAMA PESERTA</div>
+                <div class="col-span-3 text-right">SALDO TERKUMPUL</div>
+                <div class="col-span-3 text-center">PROGRESS %</div>
+                <div class="col-span-1 text-center">STATUS</div>
             </div>
 
-            <!-- List Container -->
-            <div id="participant-list" class="divide-y divide-qurban-primary/10 bg-white/30">
-                <!-- Javascript dynamic injection -->
+            <!-- Dynamic Participant List -->
+            <div id="participant-list" class="divide-y divide-sift-border/60 bg-sift-card">
+                <!-- Javascript Injection -->
             </div>
 
-            <!-- Google Sheet Link -->
-            <div class="p-4 bg-qurban-primary/5 border-t border-qurban-primary/10 text-center">
-                <a href="https://docs.google.com/spreadsheets/d/1oTlx5olG-OEQVW_aestVvcYpdIt4Kn6e_MdgEb1TFGE/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-qurban-primary hover:text-qurban-accent hover:underline transition-all hover:scale-105 transform">
-                    <i class="fa-solid fa-file-excel text-green-600 text-base"></i> Buka Rincian Spreadsheet Resmi (Google Sheets) <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+            <!-- Footer Sheet Hyperlink -->
+            <div class="p-4 bg-sift-bg/80 border-t border-sift-border text-center">
+                <a href="https://docs.google.com/spreadsheets/d/1oTlx5olG-OEQVW_aestVvcYpdIt4Kn6e_MdgEb1TFGE/edit?usp=sharing" target="_blank" class="inline-flex items-center gap-2 text-xs font-semibold text-sift-neon hover:underline transition-all">
+                    <i class="fa-solid fa-file-excel"></i> Buka Google Sheets Rincian Lengkap <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                 </a>
             </div>
-        </div>
-        
-        <!-- Contact & Developer Services -->
-        <div class="glass-card mt-8 p-6 md:p-8 rounded-2xl text-center shadow-glass relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-qurban-primary via-qurban-accent to-qurban-dark"></div>
-            
-            <h3 class="font-bold text-lg text-qurban-dark mb-1 flex justify-center items-center gap-2">
-               <i class="fa-solid fa-headset text-qurban-accent"></i> Layanan Informasi & Panitia
+        </section>
+
+        <!-- Information & Contact Section -->
+        <section id="info-section" class="sift-card p-5 sm:p-8 rounded-2xl relative overflow-hidden text-center">
+            <h3 class="font-bold text-base sm:text-lg text-white mb-1 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-headset text-sift-neon"></i> Layanan Informasi & Panitia Qurban
             </h3>
-            <p class="text-xs text-qurban-dark/70 mb-6">Untuk konsultasi, pendaftaran, atau konfirmasi setoran tunai:</p>
-            
-            <!-- WhatsApp Contacts Grid -->
-            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-6">
-               <a href="https://wa.me/6285669669222" target="_blank" class="flex items-center gap-4 bg-white/90 px-6 py-3.5 rounded-2xl border border-qurban-primary/15 shadow-sm hover:shadow-xl hover:border-qurban-accent hover:-translate-y-1 transition-all group w-full md:w-auto justify-center">
-                   <div class="w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center group-hover:bg-green-500 transition-colors shrink-0">
-                       <i class="fa-brands fa-whatsapp text-green-600 text-2xl group-hover:text-white transition-colors"></i>
-                   </div>
-                   <div class="text-left">
-                       <p class="font-bold text-qurban-dark text-sm group-hover:text-qurban-accent transition-colors">M. Sani Indrawan</p>
-                       <p class="font-mono text-xs text-qurban-dark/60">0856-6966-9222</p>
-                   </div>
-               </a>
+            <p class="text-xs text-sift-textMuted mb-5 sm:mb-6">Hubungi panitia untuk informasi pendaftaran atau konfirmasi setoran:</p>
 
-               <a href="https://wa.me/6281229318931" target="_blank" class="flex items-center gap-4 bg-white/90 px-6 py-3.5 rounded-2xl border border-qurban-primary/15 shadow-sm hover:shadow-xl hover:border-qurban-accent hover:-translate-y-1 transition-all group w-full md:w-auto justify-center">
-                   <div class="w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center group-hover:bg-green-500 transition-colors shrink-0">
-                       <i class="fa-brands fa-whatsapp text-green-600 text-2xl group-hover:text-white transition-colors"></i>
-                   </div>
-                   <div class="text-left">
-                       <p class="font-bold text-qurban-dark text-sm group-hover:text-qurban-accent transition-colors">Margiyono</p>
-                       <p class="font-mono text-xs text-qurban-dark/60">0812-2931-8931</p>
-                   </div>
-               </a>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mb-6">
+                <!-- Contact 1 -->
+                <a href="https://wa.me/6285669669222" target="_blank" class="bg-sift-bg border border-sift-border hover:border-sift-neon p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 w-full sm:w-auto transition-all duration-300 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg sm:text-xl group-hover:bg-emerald-500 group-hover:text-sift-bg transition-colors shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-bold text-white text-xs sm:text-sm group-hover:text-sift-neon transition-colors">M. Sani Indrawan</p>
+                        <p class="font-mono text-[11px] sm:text-xs text-sift-textMuted">0856-6966-9222</p>
+                    </div>
+                </a>
+
+                <!-- Contact 2 -->
+                <a href="https://wa.me/6281229318931" target="_blank" class="bg-sift-bg border border-sift-border hover:border-sift-neon p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 w-full sm:w-auto transition-all duration-300 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg sm:text-xl group-hover:bg-emerald-500 group-hover:text-sift-bg transition-colors shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-bold text-white text-xs sm:text-sm group-hover:text-sift-neon transition-colors">Margiyono</p>
+                        <p class="font-mono text-[11px] sm:text-xs text-sift-textMuted">0812-2931-8931</p>
+                    </div>
+                </a>
             </div>
 
-            <!-- Address -->
-            <div class="text-xs text-qurban-dark/80 bg-qurban-primary/5 p-3.5 rounded-xl border border-qurban-primary/10 max-w-2xl mx-auto">
-               <p class="flex justify-center items-center gap-2 flex-wrap">
-                   <i class="fa-solid fa-location-dot text-qurban-accent"></i> 
-                   <span><span class="font-semibold text-qurban-dark">Lokasi:</span> Perumahan Puri Hijau, Jl. Pulau Singkep 7, Sukabumi, Bandar Lampung</span>
-               </p>
+            <div class="bg-sift-bg/80 border border-sift-border p-3.5 rounded-xl text-xs text-sift-textMuted max-w-xl mx-auto mb-8 text-left sm:text-center">
+                <i class="fa-solid fa-location-dot text-sift-neon mr-1"></i>
+                <span class="font-semibold text-white">Alamat:</span> Perumahan Puri Hijau, Jl. Pulau Singkep 7 Sukabumi Bandar Lampung
             </div>
 
-            <!-- Apps Ecosystem (6 Items Grid) -->
-            <div class="mt-8 pt-6 border-t border-qurban-primary/10">
-                <div class="flex items-center justify-center gap-2 mb-4">
-                    <span class="h-px bg-qurban-primary/20 w-8"></span>
-                    <h4 class="font-bold text-qurban-dark text-xs uppercase tracking-wider">Aplikasi Islam & Syariah Lainnya</h4>
-                    <span class="h-px bg-qurban-primary/20 w-8"></span>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-left">
+            <!-- Ecosystem Apps Section -->
+            <div class="pt-6 border-t border-sift-border">
+                <h4 class="font-bold text-[11px] sm:text-xs uppercase tracking-wider text-sift-textMuted mb-4">Aplikasi Lainnya dari Pengembang</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left">
                     <!-- App 1: Jasa Web -->
-                    <a href="https://satirr.is-a.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-qurban-primary/10 hover:border-qurban-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-accent group-hover:text-white transition-all shrink-0">
-                            <i class="fa-solid fa-laptop-code text-sm"></i>
+                    <a href="https://satirr.is-a.dev/" target="_blank" class="p-3.5 rounded-xl bg-sift-bg border border-sift-border hover:border-sift-neon transition-all flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-sift-neon/10 text-sift-neon flex items-center justify-center shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-laptop-code text-xs"></i>
                         </div>
-                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors line-clamp-1">Pembuatan Web & Situs</span>
+                        <span class="text-xs font-semibold text-sift-textMain group-hover:text-sift-neon transition-colors truncate">Pembuatan Web & Situs</span>
                     </a>
 
-                    <!-- App 2: Kalkulator Syariah -->
-                    <a href="https://kalkulatorsyariah.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-qurban-primary/10 hover:border-qurban-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-all shrink-0">
-                            <i class="fa-solid fa-scale-balanced text-sm"></i>
+                    <!-- App 2: Talak Iddah -->
+                    <a href="https://kalkulatorsyariah.pages.dev/" target="_blank" class="p-3.5 rounded-xl bg-sift-bg border border-sift-border hover:border-sift-neon transition-all flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-sift-neon/10 text-sift-neon flex items-center justify-center shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-calculator text-xs"></i>
                         </div>
-                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors line-clamp-1">Kalkulator Talak, Iddah & Hadhanah</span>
+                        <span class="text-xs font-semibold text-sift-textMain group-hover:text-sift-neon transition-colors truncate">Kalkulator Talak, Iddah & Hadhanah</span>
                     </a>
-                    
+
                     <!-- App 3: Zakat -->
-                    <a href="https://hitungzakat.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-qurban-primary/10 hover:border-qurban-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-all shrink-0">
-                            <i class="fa-solid fa-hand-holding-dollar text-sm"></i>
+                    <a href="https://hitungzakat.pages.dev/" target="_blank" class="p-3.5 rounded-xl bg-sift-bg border border-sift-border hover:border-sift-neon transition-all flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-sift-neon/10 text-sift-neon flex items-center justify-center shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-hand-holding-dollar text-xs"></i>
                         </div>
-                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors line-clamp-1">Hitung Zakat Maal</span>
+                        <span class="text-xs font-semibold text-sift-textMain group-hover:text-sift-neon transition-colors truncate">Hitung Zakat Maal</span>
                     </a>
 
-                    <!-- App 4: Bagi Hasil -->
-                    <a href="https://bagihasil-43q.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-qurban-primary/10 hover:border-qurban-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-all shrink-0">
-                            <i class="fa-solid fa-handshake text-sm"></i>
+                    <!-- App 4: Mudharabah -->
+                    <a href="https://bagihasil-43q.pages.dev/" target="_blank" class="p-3.5 rounded-xl bg-sift-bg border border-sift-border hover:border-sift-neon transition-all flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-sift-neon/10 text-sift-neon flex items-center justify-center shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-handshake text-xs"></i>
                         </div>
-                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors line-clamp-1">Mudharabah & Musyarakah</span>
+                        <span class="text-xs font-semibold text-sift-textMain group-hover:text-sift-neon transition-colors truncate">Mudharabah & Musyarakah</span>
                     </a>
 
                     <!-- App 5: Waris -->
-                    <a href="https://hitungwarisku.pages.dev/" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-qurban-primary/10 hover:border-qurban-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-all shrink-0">
-                            <i class="fa-solid fa-users-between-lines text-sm"></i>
+                    <a href="https://hitungwarisku.pages.dev/" target="_blank" class="p-3.5 rounded-xl bg-sift-bg border border-sift-border hover:border-sift-neon transition-all flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-sift-neon/10 text-sift-neon flex items-center justify-center shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-users-between-lines text-xs"></i>
                         </div>
-                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors line-clamp-1">Kalkulator Waris Syariah</span>
+                        <span class="text-xs font-semibold text-sift-textMain group-hover:text-sift-neon transition-colors truncate">Kalkulator Waris Syariah</span>
                     </a>
 
                     <!-- App 6: Jam Sholat -->
-                    <a href="https://msindrawan.github.io/jamsholat/" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-qurban-primary/10 hover:border-qurban-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-qurban-primary/10 text-qurban-primary flex items-center justify-center group-hover:bg-qurban-primary group-hover:text-white transition-all shrink-0">
-                            <i class="fa-solid fa-clock text-sm"></i>
+                    <a href="https://msindrawan.github.io/jamsholat/" target="_blank" class="p-3.5 rounded-xl bg-sift-bg border border-sift-border hover:border-sift-neon transition-all flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-sift-neon/10 text-sift-neon flex items-center justify-center shrink-0 group-hover:bg-sift-neon group-hover:text-sift-bg transition-colors">
+                            <i class="fa-solid fa-clock text-xs"></i>
                         </div>
-                        <span class="text-xs font-semibold text-qurban-dark group-hover:text-qurban-accent transition-colors line-clamp-1">Jam Sholat Wilayah Lampung</span>
+                        <span class="text-xs font-semibold text-sift-textMain group-hover:text-sift-neon transition-colors truncate">Jam Sholat Wilayah Lampung</span>
                     </a>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="mt-auto bg-qurban-dark text-qurban-base border-t-4 border-qurban-accent py-6 relative z-10">
-        <div class="container mx-auto px-4 text-center">
-            <p class="text-sm font-bold text-white tracking-wide">Tabungan Qurban Perumahan Puri Hijau 2027</p>
-            <p class="text-xs text-qurban-base/70 mt-1">
-                Dikembangkan oleh <span class="font-bold text-qurban-accent">Ayah Syathir</span>
-            </p>
-            <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 bg-white/5 rounded-full border border-white/10">
-                <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
-                <span class="text-[10px] text-qurban-base/80 font-mono">v2.2 - Interactive & Animated UI</span>
+    <footer class="bg-sift-bg border-t border-sift-border py-8 text-center text-sift-textMuted text-xs">
+        <div class="container mx-auto px-4">
+            <p class="font-bold text-white">Tabungan Qurban Perumahan Puri Hijau 2027</p>
+            <p class="mt-1">Dikembangkan oleh <span class="text-sift-neon font-bold">Ayah Syathir</span></p>
+            <div class="mt-3 inline-block bg-sift-card border border-sift-border px-3 py-1 rounded-full font-mono text-[10px] text-sift-neon">
+                v3.1 - Sift Dark Mobile Optimized
             </div>
         </div>
     </footer>
 
     <!-- Interactive Participant Detail Modal -->
-    <div id="detail-modal" class="fixed inset-0 bg-qurban-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="glass-card bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-white transform scale-90 transition-all duration-300 relative" id="modal-content">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-qurban-primary/10 hover:bg-qurban-accent hover:text-white rounded-full text-qurban-dark transition-colors flex items-center justify-center text-xs">
+    <div id="detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="sift-card bg-sift-card rounded-3xl max-w-sm w-full p-5 sm:p-6 border border-sift-border shadow-card-dark transform scale-95 transition-all duration-300 relative" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-sift-bg hover:bg-sift-border text-sift-textMuted hover:text-white rounded-full transition-colors flex items-center justify-center text-xs">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            
+
             <div class="text-center mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-qurban-accent/10 text-qurban-accent mx-auto flex items-center justify-center text-xl mb-2">
+                <div class="w-12 h-12 rounded-2xl bg-sift-neon/10 text-sift-neon mx-auto flex items-center justify-center text-xl mb-2">
                     <i class="fa-solid fa-user-check"></i>
                 </div>
-                <h3 id="modal-name" class="font-bold text-lg text-qurban-dark leading-tight">Nama Peserta</h3>
-                <span id="modal-badge" class="inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold mt-1">Status</span>
+                <h3 id="modal-name" class="font-bold text-base sm:text-lg text-white leading-tight">Nama Peserta</h3>
+                <span id="modal-badge" class="inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold mt-1 font-mono">Status</span>
             </div>
 
-            <div class="space-y-3 bg-qurban-base/30 p-4 rounded-2xl text-xs">
+            <div class="space-y-3 bg-sift-bg p-4 rounded-2xl text-xs border border-sift-border">
                 <div class="flex justify-between items-center">
-                    <span class="text-qurban-dark/70">Nominal Terkumpul</span>
-                    <span id="modal-deposited" class="font-mono font-bold text-qurban-dark text-sm">Rp 0</span>
+                    <span class="text-sift-textMuted">Terkumpul</span>
+                    <span id="modal-deposited" class="font-mono font-bold text-sift-neon text-sm">Rp 0</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-qurban-dark/70">Target Person</span>
-                    <span class="font-mono font-medium text-qurban-dark">Rp 3.500.000</span>
+                    <span class="text-sift-textMuted">Target Person</span>
+                    <span class="font-mono font-medium text-white">Rp 3.500.000</span>
                 </div>
-                <div class="flex justify-between items-center border-t border-qurban-primary/10 pt-2">
-                    <span class="text-qurban-dark/70 font-semibold">Sisa Kekurangan</span>
-                    <span id="modal-remaining" class="font-mono font-bold text-qurban-accent">Rp 0</span>
+                <div class="flex justify-between items-center border-t border-sift-border pt-2">
+                    <span class="text-sift-textMuted font-semibold">Sisa Kekurangan</span>
+                    <span id="modal-remaining" class="font-mono font-bold text-white">Rp 0</span>
                 </div>
             </div>
 
             <div class="mt-4">
-                <div class="flex justify-between text-[10px] font-bold text-qurban-dark/70 mb-1">
-                    <span>Progres</span>
-                    <span id="modal-percent">0%</span>
+                <div class="flex justify-between text-[10px] font-mono font-bold text-sift-textMuted mb-1">
+                    <span>PROGRESS</span>
+                    <span id="modal-percent" class="text-sift-neon">0%</span>
                 </div>
-                <div class="w-full bg-qurban-base rounded-full h-3 overflow-hidden shadow-inner">
-                    <div id="modal-progress-bar" class="h-full rounded-full transition-all duration-500 bg-qurban-accent"></div>
+                <div class="w-full bg-sift-bg rounded-full h-2.5 overflow-hidden border border-sift-border">
+                    <div id="modal-progress-bar" class="h-full rounded-full transition-all duration-500 bg-sift-neon"></div>
                 </div>
             </div>
 
             <div class="mt-6 flex gap-2">
-                <button onclick="copyParticipantSummary()" class="flex-1 bg-qurban-primary hover:bg-qurban-dark text-white font-semibold py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                <button onclick="copyParticipantSummary()" class="flex-1 bg-sift-neon hover:bg-sift-neonDark text-sift-bg font-bold py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-neon-pill">
                     <i class="fa-solid fa-copy"></i> Salin Rincian
                 </button>
-                <button onclick="closeModal()" class="bg-qurban-base hover:bg-qurban-primary/20 text-qurban-dark font-semibold px-4 py-2.5 rounded-xl text-xs transition-all">
+                <button onclick="closeModal()" class="bg-sift-bg hover:bg-sift-border text-white border border-sift-border font-semibold px-4 py-2.5 rounded-xl text-xs transition-all">
                     Tutup
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-qurban-dark text-white px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 border border-white/20 text-xs">
-        <i class="fa-solid fa-circle-check text-qurban-accent text-base"></i>
-        <span id="toast-message">Pesan notifikasi</span>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 bg-sift-card text-white px-4 py-3 rounded-2xl shadow-card-dark z-50 flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 border border-sift-border text-xs justify-center sm:justify-start">
+        <i class="fa-solid fa-circle-check text-sift-neon text-base shrink-0"></i>
+        <span id="toast-message" class="truncate">Notifikasi</span>
     </div>
 
     <!-- JAVASCRIPT Logic -->
@@ -512,96 +598,81 @@
         const TARGET_PER_PERSON = 3500000;
         const TARGET_DATE = new Date("May 26, 2027 00:00:00").getTime();
 
-        // --- DATA PESERTA ---
         let participants = [];
         let selectedParticipant = null;
 
-        // --- GOOGLE SHEETS FETCH ---
+        // --- GOOGLE SHEETS INTEGRATION ---
         const SHEET_ID = '1oTlx5olG-OEQVW_aestVvcYpdIt4Kn6e_MdgEb1TFGE';
         const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&tq=${encodeURIComponent('SELECT B, C WHERE B IS NOT NULL')}`;
 
         async function fetchSpreadsheetData() {
             const container = document.getElementById("participant-list");
             const refreshBtn = document.getElementById("btn-refresh");
-            
-            // Icon spin effect on refresh click
+
             if(refreshBtn) {
-                refreshBtn.querySelector('i').classList.add('animate-spin');
+                refreshBtn.querySelector('i').classList.add('fa-spin');
             }
 
             container.innerHTML = `
-                <div class="p-10 text-center text-qurban-primary">
-                    <i class="fa-solid fa-arrows-rotate fa-spin text-3xl mb-3 text-qurban-accent"></i>
-                    <p class="text-sm font-bold">Mengambil data terbaru dari Google Sheets...</p>
+                <div class="p-12 text-center text-sift-textMuted">
+                    <i class="fa-solid fa-rotate fa-spin text-2xl text-sift-neon mb-3"></i>
+                    <p class="text-xs font-mono">Synchronizing with Google Sheets...</p>
                 </div>
             `;
-            
+
             try {
                 const urlToFetch = `${SHEET_URL}&_=${new Date().getTime()}`;
                 const response = await fetch(urlToFetch, { cache: "no-store" });
-                if (!response.ok) throw new Error("Network/CORS error");
-                
+                if (!response.ok) throw new Error("CORS / Network Error");
+
                 const text = await response.text();
                 const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S\w]+)\);/);
-                
+
                 if (jsonMatch && jsonMatch[1]) {
                     const data = JSON.parse(jsonMatch[1]);
                     const rows = data.table.rows;
-                    
+
                     let fetchedParticipants = rows.map((row) => {
                         let nama = row.c[0] ? row.c[0].v : 'Tanpa Nama';
                         let nominalRaw = row.c[1] ? row.c[1].v : 0;
-                        
+
                         let nominal = typeof nominalRaw === 'number' 
                             ? nominalRaw 
                             : parseInt(nominalRaw.toString().replace(/[^0-9]/g, '')) || 0;
-                        
+
                         return { id: 0, name: nama, deposited: nominal };
                     });
-                    
-                    // Filter baris header
+
+                    // Filter header row
                     fetchedParticipants = fetchedParticipants.filter(p => 
                         !p.name.toLowerCase().includes('nama peserta') && 
                         p.name.toLowerCase() !== 'nama' && 
                         p.name.toLowerCase() !== 'nama lengkap'
                     );
-                    
+
                     fetchedParticipants.forEach((p, index) => { p.id = index + 1; });
                     participants = fetchedParticipants;
-                    
-                    showToast("Data spreadsheet berhasil diperbarui!");
-                    applyFiltersAndSort(); 
+
+                    showToast("Data berhasil diperbarui dari Google Sheets!");
+                    applyFiltersAndSort();
                 } else {
-                    throw new Error("Format data tidak sesuai");
+                    throw new Error("Invalid Format");
                 }
             } catch (error) {
-                console.warn('Gagal membaca Spreadsheet. Menampilkan data cadangan.', error);
-                
+                console.warn("Spreadsheet error, loading fallback simulation.", error);
+
                 participants = [
                     { id: 1, name: "Ahmad Fauzi (Simulasi)", deposited: 1500000 },
                     { id: 2, name: "Budi Santoso (Simulasi)", deposited: 3500000 },
-                    { id: 3, name: "Citra Lestari (Simulasi)", deposited: 800000 },
+                    { id: 3, name: "Citra Lestari (Simulasi)", deposited: 900000 },
                     { id: 4, name: "Deni Pratama (Simulasi)", deposited: 2750000 },
                     { id: 5, name: "Fatimah Zahra (Simulasi)", deposited: 3500000 }
                 ];
-                
-                applyFiltersAndSort();
 
-                const warningBanner = document.createElement('div');
-                warningBanner.className = "bg-qurban-accent/10 border-l-4 border-qurban-accent p-4 border-b border-qurban-primary/10";
-                warningBanner.innerHTML = `
-                    <div class="flex items-center">
-                        <i class="fa-solid fa-circle-exclamation text-qurban-accent text-lg mr-3"></i>
-                        <div class="text-left text-xs">
-                            <p class="font-bold text-qurban-accent">Mode Simulasi Terpasang</p>
-                            <p class="text-qurban-dark/80 mt-0.5">Atur hak akses Google Sheet Anda ke <strong>"Siapa saja yang memiliki link"</strong> untuk menarik data otomatis.</p>
-                        </div>
-                    </div>
-                `;
-                container.prepend(warningBanner);
+                applyFiltersAndSort();
             } finally {
                 if(refreshBtn) {
-                    setTimeout(() => refreshBtn.querySelector('i').classList.remove('animate-spin'), 600);
+                    setTimeout(() => refreshBtn.querySelector('i').classList.remove('fa-spin'), 600);
                 }
             }
         }
@@ -609,9 +680,8 @@
         // --- STATE FILTER & SORT ---
         let currentSearchQuery = "";
         let currentSortMode = "default";
-        let currentStatusFilter = "all"; // 'all', 'lunas', 'progres'
+        let currentStatusFilter = "all";
 
-        // --- UTILS ---
         const formatRupiah = (number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
 
         function showToast(msg) {
@@ -631,7 +701,7 @@
 
             if (distance < 0) {
                 clearInterval(countdown);
-                document.getElementById("days").parentElement.parentElement.innerHTML = "<div class='col-span-4 text-center text-qurban-accent font-bold py-4 text-lg'>Waktu Qurban Telah Tiba!</div>";
+                document.getElementById("days").parentElement.parentElement.innerHTML = "<div class='col-span-4 text-center text-sift-neon font-mono font-bold py-2'>HARI H QURBAN TELAH TIBA!</div>";
                 return;
             }
 
@@ -646,7 +716,7 @@
             document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
         }, 1000);
 
-        // --- CHARTS ---
+        // --- CHARTS (Sift Dark Theme) ---
         let chartOverall, chartTop;
 
         function initCharts(data) {
@@ -654,17 +724,17 @@
             const totalCollected = data.reduce((a, b) => a + b.deposited, 0);
             const percent = totalRequired > 0 ? Math.round((totalCollected / totalRequired) * 100) : 0;
 
-            // Doughnut Chart
+            // Doughnut
             const ctxOverall = document.getElementById('overallChart').getContext('2d');
             if(chartOverall) chartOverall.destroy();
-            
+
             chartOverall = new Chart(ctxOverall, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Terkumpul', 'Kekurangan'],
+                    labels: ['Terkumpul', 'Sisa Target'],
                     datasets: [{
                         data: [totalCollected, Math.max(0, totalRequired - totalCollected)],
-                        backgroundColor: ['#C51F5D', '#24344720'],
+                        backgroundColor: ['#9FEF00', '#20292D'],
                         borderWidth: 0,
                         hoverOffset: 4
                     }]
@@ -672,9 +742,9 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    cutout: '78%',
+                    cutout: '80%',
                     plugins: {
-                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11, family: 'Plus Jakarta Sans' } } }
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11, family: 'Plus Jakarta Sans' }, color: '#8A99A8' } }
                     }
                 },
                 plugins: [{
@@ -682,13 +752,13 @@
                     beforeDraw: function(chart) {
                         var width = chart.width, height = chart.height, ctx = chart.ctx;
                         ctx.restore();
-                        ctx.font = "bold 1.6em Plus Jakarta Sans";
+                        ctx.font = "bold 1.6em JetBrains Mono";
                         ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#C51F5D";
+                        ctx.fillStyle = "#9FEF00";
                         var text = percent + "%", textX = Math.round((width - ctx.measureText(text).width) / 2), textY = height / 2 - 8;
                         ctx.fillText(text, textX, textY);
-                        ctx.font = "600 0.75em Plus Jakarta Sans";
-                        ctx.fillStyle = "#141D26";
+                        ctx.font = "600 0.7em Plus Jakarta Sans";
+                        ctx.fillStyle = "#8A99A8";
                         var sub = "Tercapai", subX = Math.round((width - ctx.measureText(sub).width) / 2), subY = height / 2 + 16;
                         ctx.fillText(sub, subX, subY);
                         ctx.save();
@@ -696,7 +766,7 @@
                 }]
             });
 
-            // Bar Chart (Top 5 Savers)
+            // Top Savers Bar Chart
             const sorted = [...data].sort((a, b) => b.deposited - a.deposited).slice(0, 5);
             const ctxTop = document.getElementById('topSaversChart').getContext('2d');
             if(chartTop) chartTop.destroy();
@@ -708,9 +778,9 @@
                     datasets: [{
                         label: 'Saldo',
                         data: sorted.map(p => p.deposited),
-                        backgroundColor: '#243447',
+                        backgroundColor: '#9FEF00',
                         borderRadius: 6,
-                        barThickness: 22
+                        barThickness: 18
                     }]
                 },
                 options: {
@@ -719,13 +789,13 @@
                     plugins: { legend: { display: false } },
                     scales: {
                         y: { display: false },
-                        x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Plus Jakarta Sans' }, color: '#141D26' } }
+                        x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Plus Jakarta Sans' }, color: '#8A99A8' } }
                     }
                 }
             });
         }
 
-        // --- RENDER PARTICIPANT LIST ---
+        // --- RENDER PARTICIPANTS ---
         function renderParticipants(data) {
             const container = document.getElementById("participant-list");
             container.innerHTML = "";
@@ -733,9 +803,8 @@
 
             if(data.length === 0) {
                 container.innerHTML = `
-                    <div class="p-8 text-center text-qurban-dark/60">
-                        <i class="fa-solid fa-magnifying-glass text-2xl mb-2"></i>
-                        <p class="text-xs font-semibold">Tidak ada data peserta yang cocok.</p>
+                    <div class="p-8 text-center text-sift-textMuted">
+                        <p class="text-xs font-mono">Tidak ada data peserta ditemukan.</p>
                     </div>
                 `;
                 return;
@@ -745,58 +814,55 @@
                 totalMoney += p.deposited;
                 const percent = Math.min((p.deposited / TARGET_PER_PERSON) * 100, 100);
                 const isLunas = p.deposited >= TARGET_PER_PERSON;
-                
-                let colorClass = "bg-qurban-primary/40";
-                if(percent > 25) colorClass = "bg-qurban-primary/60";
-                if(percent > 50) colorClass = "bg-qurban-primary/80";
-                if(percent > 75) colorClass = "bg-qurban-primary";
-                if(isLunas) colorClass = "bg-qurban-accent";
+
+                let colorClass = "bg-sift-neon/40";
+                if(percent > 50) colorClass = "bg-sift-neon/70";
+                if(isLunas) colorClass = "bg-sift-neon";
 
                 const stripeClass = (!isLunas && percent > 0) ? "progress-stripe" : "";
 
                 const html = `
-                    <div onclick="openModal(${p.id})" class="group p-4 hover:bg-white/90 cursor-pointer transition-all duration-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center border-l-4 border-transparent hover:border-qurban-accent">
+                    <div onclick="openModal(${p.id})" class="p-3.5 sm:p-4 hover:bg-sift-bg cursor-pointer transition-all duration-200 grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 items-center border-l-2 border-transparent hover:border-sift-neon group">
                         
-                        <!-- Mobile/Desktop Name -->
+                        <!-- Name Section -->
                         <div class="col-span-1 md:col-span-5 flex items-center gap-3">
-                            <span class="flex-shrink-0 w-8 h-8 rounded-xl bg-qurban-base text-qurban-dark font-bold text-xs flex items-center justify-center border border-qurban-primary/10 group-hover:bg-qurban-accent group-hover:text-white transition-colors">
+                            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-sift-bg border border-sift-border text-sift-textMuted font-mono font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-sift-neon group-hover:text-sift-neon transition-colors">
                                 ${p.id}
                             </span>
-                            <div class="flex-grow min-w-0">
-                                <p class="font-bold text-qurban-dark text-sm md:text-base break-words leading-tight group-hover:text-qurban-accent transition-colors flex items-center gap-1.5">
+                            <div class="min-w-0 flex-grow">
+                                <p class="font-bold text-white text-xs sm:text-sm md:text-base group-hover:text-sift-neon transition-colors flex items-center gap-1.5 truncate">
                                     ${p.name}
-                                    <i class="fa-solid fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity text-qurban-accent hidden md:inline"></i>
                                 </p>
-                                <!-- Mobile Only Amount -->
-                                <div class="md:hidden mt-1 flex justify-between items-center">
-                                    <span class="font-mono text-xs font-bold ${isLunas ? 'text-qurban-accent' : 'text-qurban-primary'}">
+                                <!-- Mobile Only Row -->
+                                <div class="md:hidden mt-1 flex justify-between items-center gap-2">
+                                    <span class="font-mono text-xs font-bold ${isLunas ? 'text-sift-neon' : 'text-sift-textMuted'}">
                                         ${formatRupiah(p.deposited)}
                                     </span>
                                     ${isLunas 
-                                        ? `<span class="bg-qurban-accent/10 text-qurban-accent border border-qurban-accent/20 text-[9px] px-2 py-0.5 rounded-full font-bold">LUNAS</span>` 
-                                        : `<span class="text-[10px] text-qurban-dark/60 font-semibold">${Math.floor(percent)}%</span>`
+                                        ? `<span class="bg-sift-neon/10 text-sift-neon text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-sift-neon/20 shrink-0">LUNAS</span>`
+                                        : `<span class="text-[10px] font-mono text-sift-textMuted shrink-0">${Math.floor(percent)}%</span>`
                                     }
                                 </div>
                             </div>
                         </div>
 
                         <!-- Desktop Amount -->
-                        <div class="hidden md:block col-span-3 text-right">
-                            <span class="font-mono font-bold ${isLunas ? 'text-qurban-accent text-base' : 'text-qurban-dark'} block">${formatRupiah(p.deposited)}</span>
+                        <div class="hidden md:block col-span-3 text-right font-mono font-bold text-sm ${isLunas ? 'text-sift-neon' : 'text-white'}">
+                            ${formatRupiah(p.deposited)}
                         </div>
 
                         <!-- Progress Bar -->
                         <div class="col-span-1 md:col-span-3 w-full">
-                            <div class="w-full bg-qurban-base/80 rounded-full h-2.5 overflow-hidden shadow-inner border border-qurban-primary/10">
-                                <div class="${colorClass} ${stripeClass} h-full rounded-full transition-all duration-1000 ease-out" style="width: ${percent}%"></div>
+                            <div class="w-full bg-sift-bg rounded-full h-2 overflow-hidden border border-sift-border">
+                                <div class="${colorClass} ${stripeClass} h-full rounded-full transition-all duration-1000" style="width: ${percent}%"></div>
                             </div>
                         </div>
 
                         <!-- Desktop Status Badge -->
-                        <div class="hidden md:block col-span-1 text-center">
+                        <div class="hidden md:block col-span-1 text-center font-mono">
                             ${isLunas 
-                                ? `<span class="bg-qurban-accent/10 text-qurban-accent border border-qurban-accent/20 text-[10px] px-2.5 py-1 rounded-full font-extrabold inline-flex items-center gap-1 shadow-sm animate-pulse-subtle"><i class="fa-solid fa-circle-check"></i> LUNAS</span>`
-                                : `<span class="text-[11px] font-bold text-qurban-primary/60">${Math.floor(percent)}%</span>`
+                                ? `<span class="bg-sift-neon/10 text-sift-neon text-[10px] px-2.5 py-1 rounded-full font-bold border border-sift-neon/20">LUNAS</span>`
+                                : `<span class="text-[11px] text-sift-textMuted">${Math.floor(percent)}%</span>`
                             }
                         </div>
                     </div>
@@ -804,14 +870,14 @@
                 container.innerHTML += html;
             });
 
-            // Update Header Stats
+            // Update Summaries
             document.getElementById("total-participants").innerText = participants.length;
             document.getElementById("total-collected").innerText = formatRupiah(participants.reduce((a, b) => a + b.deposited, 0));
-            
-            initCharts(participants); 
+
+            initCharts(participants);
         }
 
-        // --- FILTER & SORT LOGIC ---
+        // --- FILTER & SORT ---
         function applyFiltersAndSort() {
             let resultData = participants.filter(p => p.name.toLowerCase().includes(currentSearchQuery));
 
@@ -841,15 +907,15 @@
             ['all', 'lunas', 'progres'].forEach(s => {
                 const btn = document.getElementById(`pill-${s}`);
                 if(s === status) {
-                    btn.className = "px-3 py-1.5 rounded-lg transition-all bg-qurban-primary text-white shadow-sm font-bold";
+                    btn.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg transition-all bg-sift-neon text-sift-bg font-bold";
                 } else {
-                    btn.className = "px-3 py-1.5 rounded-lg transition-all text-qurban-dark hover:bg-white/50";
+                    btn.className = "flex-1 sm:flex-none px-3 py-1.5 rounded-lg transition-all text-sift-textMuted hover:text-white";
                 }
             });
             applyFiltersAndSort();
         }
 
-        // --- INTERACTIVE MODAL FUNCTIONS ---
+        // --- MODAL FUNCTIONS ---
         function openModal(id) {
             selectedParticipant = participants.find(p => p.id === id);
             if(!selectedParticipant) return;
@@ -867,16 +933,16 @@
             const badge = document.getElementById("modal-badge");
             if(isLunas) {
                 badge.innerText = "LUNAS";
-                badge.className = "inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold mt-1 bg-qurban-accent text-white";
+                badge.className = "inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold mt-1 bg-sift-neon text-sift-bg font-mono";
             } else {
                 badge.innerText = "DALAM PROGRES";
-                badge.className = "inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold mt-1 bg-qurban-primary/20 text-qurban-primary";
+                badge.className = "inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold mt-1 bg-sift-bg text-sift-textMuted border border-sift-border font-mono";
             }
 
             const modal = document.getElementById("detail-modal");
             const modalContent = document.getElementById("modal-content");
             modal.classList.remove("opacity-0", "pointer-events-none");
-            modalContent.classList.remove("scale-90");
+            modalContent.classList.remove("scale-95");
             modalContent.classList.add("scale-100");
         }
 
@@ -884,7 +950,7 @@
             const modal = document.getElementById("detail-modal");
             const modalContent = document.getElementById("modal-content");
             modalContent.classList.remove("scale-100");
-            modalContent.classList.add("scale-90");
+            modalContent.classList.add("scale-95");
             modal.classList.add("opacity-0", "pointer-events-none");
         }
 
@@ -892,8 +958,7 @@
             if(!selectedParticipant) return;
             const remaining = Math.max(0, TARGET_PER_PERSON - selectedParticipant.deposited);
             const text = `*Rincian Tabungan Qurban 2027*\nNama: ${selectedParticipant.name}\nTerkumpul: ${formatRupiah(selectedParticipant.deposited)}\nTarget: ${formatRupiah(TARGET_PER_PERSON)}\nSisa: ${formatRupiah(remaining)}\nStatus: ${selectedParticipant.deposited >= TARGET_PER_PERSON ? 'LUNAS' : 'DALAM PROGRES'}`;
-            
-            // Clipboard Copy
+
             const dummy = document.createElement("textarea");
             document.body.appendChild(dummy);
             dummy.value = text;
@@ -943,7 +1008,7 @@
             showToast(`Data berhasil diexport ke ${type.toUpperCase()}`);
         }
 
-        // --- EVENT LISTENERS ---
+        // --- LISTENERS ---
         document.getElementById("search-input").addEventListener("input", (e) => {
             currentSearchQuery = e.target.value.toLowerCase();
             applyFiltersAndSort();
@@ -954,7 +1019,6 @@
             applyFiltersAndSort();
         });
 
-        // Close modal on backdrop click
         document.getElementById("detail-modal").addEventListener("click", (e) => {
             if(e.target.id === "detail-modal") closeModal();
         });
