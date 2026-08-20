@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -51,6 +51,15 @@
 
     <!-- Custom CSS & Sift Aesthetic Styling -->
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Offset scroll agar tidak tertutup sticky navbar */
+        section[id] {
+            scroll-margin-top: 5rem;
+        }
+
         body {
             background-color: #090C0D;
             color: #F1F5F9;
@@ -114,7 +123,7 @@
     <header class="bg-sift-bg/80 sticky top-0 z-50 backdrop-blur-xl border-b border-sift-border/80">
         <div class="container mx-auto py-3 sm:py-3.5 px-4 md:px-8 flex justify-between items-center">
             <!-- Logo -->
-            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group" onclick="smoothScrollToTop()">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sift-neon/10 border border-sift-neon/30 flex items-center justify-center text-sift-neon group-hover:bg-sift-neon group-hover:text-sift-bg transition-all duration-300 shadow-neon-pill shrink-0">
                     <i class="fa-solid fa-kaaba text-sm sm:text-base"></i>
                 </div>
@@ -123,16 +132,16 @@
                         <span class="font-black text-sm sm:text-base tracking-tight text-white">Qurban</span>
                         <span class="text-sift-neon font-black text-sm sm:text-base">2027</span>
                     </div>
-                    <p class="text-[9px] sm:text-[10px] text-sift-textMuted font-mono tracking-widest uppercase mt-0.5">Puri Hijau Tech</p>
+                    <p class="text-[9px] sm:text-[10px] text-sift-textMuted font-mono tracking-widest uppercase mt-0.5">Puri Hijau</p>
                 </div>
             </div>
 
             <!-- Navigation Links (Desktop) -->
             <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-sift-textMuted">
-                <a href="#stats-section" class="hover:text-sift-neon transition-colors">Ringkasan</a>
-                <a href="#charts-section" class="hover:text-sift-neon transition-colors">Grafik</a>
-                <a href="#data-section" class="hover:text-sift-neon transition-colors">Data Peserta</a>
-                <a href="#info-section" class="hover:text-sift-neon transition-colors">Informasi</a>
+                <a href="#stats-section" onclick="smoothScrollTo('stats-section', event)" class="hover:text-sift-neon transition-colors">Ringkasan</a>
+                <a href="#charts-section" onclick="smoothScrollTo('charts-section', event)" class="hover:text-sift-neon transition-colors">Grafik</a>
+                <a href="#data-section" onclick="smoothScrollTo('data-section', event)" class="hover:text-sift-neon transition-colors">Data Peserta</a>
+                <a href="#info-section" onclick="smoothScrollTo('info-section', event)" class="hover:text-sift-neon transition-colors">Informasi</a>
             </nav>
 
             <!-- Quran Verse & Quick Action -->
@@ -140,7 +149,7 @@
                 <div class="hidden lg:flex items-center gap-2 bg-sift-card px-3.5 py-1.5 rounded-full border border-sift-border">
                     <span class="font-arabic text-lg text-sift-neon">فَصَلِّ لِرَبِّكَ وَانْحَرْ</span>
                 </div>
-                <a href="https://wa.me/6285669669222" target="_blank" class="bg-sift-neon hover:bg-sift-neonDark text-sift-bg text-[11px] sm:text-xs font-bold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 sm:gap-2 shadow-neon-pill hover:scale-105 shrink-0">
+                <a href="https://forms.gle/zFWYre2uELpC7ufs6" target="_blank" class="bg-sift-neon hover:bg-sift-neonDark text-sift-bg text-[11px] sm:text-xs font-bold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 sm:gap-2 shadow-neon-pill hover:scale-105 shrink-0">
                     <span>DAFTAR</span>
                     <i class="fa-solid fa-arrow-right text-[9px] sm:text-[10px]"></i>
                 </a>
@@ -174,7 +183,7 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
-                        <a href="#data-section" class="w-full sm:w-auto text-center bg-sift-neon hover:bg-sift-neonDark text-sift-bg font-extrabold text-xs px-5 sm:px-6 py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-neon-glow hover:scale-105">
+                        <a href="#data-section" onclick="smoothScrollTo('data-section', event)" class="w-full sm:w-auto text-center bg-sift-neon hover:bg-sift-neonDark text-sift-bg font-extrabold text-xs px-5 sm:px-6 py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-neon-glow hover:scale-105 cursor-pointer">
                             <span>LIHAT DATA PESERTA</span>
                             <i class="fa-solid fa-chevron-right text-[10px]"></i>
                         </a>
@@ -267,7 +276,7 @@
     <!-- Main Content Area -->
     <main class="container mx-auto px-4 md:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10 flex-grow">
         
-        <!-- Summary Stats Section (Optimized Alignment & Layout) -->
+        <!-- Summary Stats Section -->
         <section id="stats-section" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             <!-- Card 1 -->
             <div class="sift-card p-4 sm:p-6 rounded-2xl relative overflow-hidden group flex flex-col justify-between">
@@ -530,7 +539,7 @@
             <p class="font-bold text-white">Tabungan Qurban Perumahan Puri Hijau 2027</p>
             <p class="mt-1">Dikembangkan oleh <span class="text-sift-neon font-bold">Ayah Syathir</span></p>
             <div class="mt-3 inline-block bg-sift-card border border-sift-border px-3 py-1 rounded-full font-mono text-[10px] text-sift-neon">
-                v3.1 - Sift Dark Mobile Optimized
+                v3.2 - Smooth Scroll Animated
             </div>
         </div>
     </footer>
@@ -594,6 +603,25 @@
 
     <!-- JAVASCRIPT Logic -->
     <script>
+        // --- HELPER SMOOTH SCROLLING ---
+        function smoothScrollTo(elementId, event) {
+            if (event) event.preventDefault();
+            const elem = document.getElementById(elementId);
+            if (elem) {
+                elem.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        function smoothScrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
         // --- KONFIGURASI UTAMA ---
         const TARGET_PER_PERSON = 3500000;
         const TARGET_DATE = new Date("May 26, 2027 00:00:00").getTime();
