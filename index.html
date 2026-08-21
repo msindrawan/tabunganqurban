@@ -516,7 +516,17 @@
                         <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
                             <i class="fa-solid fa-list-check text-sift-neon"></i> Data Peserta Tabungan
                         </h3>
-                        <p class="text-[11px] sm:text-xs text-sift-textMuted mt-0.5">Klik baris peserta untuk melihat rincian detail kalkulasi.</p>
+                        <p class="text-[11px] sm:text-xs text-sift-textMuted mt-0.5">Klik baris peserta atau pilih dari menu dropdown untuk detail.</p>
+                    </div>
+
+                    <!-- Dropdown Quick Select Khusus Mobile -->
+                    <div class="w-full lg:hidden bg-sift-bg/90 p-2.5 rounded-xl border border-sift-neon/30">
+                        <label class="block text-[10px] font-mono font-bold text-sift-neon mb-1 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-square-caret-down"></i> Menu Dropdown Pilih Peserta:
+                        </label>
+                        <select id="mobile-participant-dropdown" onchange="onMobileDropdownSelect(this)" class="w-full bg-sift-card border border-sift-border text-white font-bold text-xs rounded-lg p-2.5 focus:outline-none focus:border-sift-neon cursor-pointer">
+                            <option value="">-- Pilih Nama Peserta dari Dropdown --</option>
+                        </select>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 flex-wrap items-stretch sm:items-center">
@@ -570,9 +580,19 @@
                 <div class="col-span-1 text-center">STATUS</div>
             </div>
 
-            <!-- Dynamic Participant List -->
-            <div id="participant-list" class="divide-y divide-sift-border/60 bg-sift-card">
-                <!-- Javascript Injection -->
+            <!-- Dynamic Participant List dengan Batas Scroll Mobile -->
+            <div id="participant-list-wrapper" class="max-h-[380px] md:max-h-none overflow-y-auto transition-all duration-300">
+                <div id="participant-list" class="divide-y divide-sift-border/60 bg-sift-card">
+                    <!-- Javascript Injection -->
+                </div>
+            </div>
+
+            <!-- Tombol Lipat / Perluas Tabel Mobile -->
+            <div id="mobile-expand-bar" class="p-3 bg-sift-bg/90 border-t border-sift-border text-center md:hidden">
+                <button onclick="toggleMobileListExpand()" id="btn-expand-list" class="text-xs font-mono font-bold text-sift-neon hover:text-white transition-colors inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sift-card border border-sift-border">
+                    <i id="icon-expand-list" class="fa-solid fa-chevron-down text-[10px]"></i> 
+                    <span id="text-expand-list">Perluas Tabel Lengkap</span>
+                </button>
             </div>
         </section>
 
@@ -822,6 +842,7 @@
                     showToast("Data berhasil diperbarui dari Google Sheets!");
                     applyFiltersAndSort();
                     populateCalcParticipantDropdown();
+                    populateMobileDropdown();
                     calculateSimulation();
                 } else {
                     throw new Error("Invalid Format");
@@ -839,6 +860,7 @@
 
                 applyFiltersAndSort();
                 populateCalcParticipantDropdown();
+                populateMobileDropdown();
                 calculateSimulation();
             } finally {
                 if(refreshBtn) {
@@ -1044,7 +1066,51 @@
             document.getElementById("total-participants").innerText = participants.length;
             document.getElementById("total-collected").innerText = formatRupiah(participants.reduce((a, b) => a + b.deposited, 0));
 
+            populateMobileDropdown();
             initCharts(participants);
+        }
+
+        // --- MOBILE DROPDOWN & EXPAND LOGIC ---
+        function populateMobileDropdown() {
+            const dropdown = document.getElementById('mobile-participant-dropdown');
+            if (!dropdown) return;
+            dropdown.innerHTML = '<option value="">-- Pilih Nama Peserta dari Dropdown --</option>';
+            participants.forEach(p => {
+                const isLunas = p.deposited >= TARGET_PER_PERSON;
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.text = `${p.id}. ${p.name} (${formatRupiah(p.deposited)}) ${isLunas ? '✔ Lunas' : ''}`;
+                dropdown.appendChild(opt);
+            });
+        }
+
+        function onMobileDropdownSelect(selectElem) {
+            const id = parseInt(selectElem.value);
+            if (id) {
+                openModal(id);
+                selectElem.value = ""; // Reset pilihan
+            }
+        }
+
+        let isMobileListExpanded = false;
+        function toggleMobileListExpand() {
+            const wrapper = document.getElementById('participant-list-wrapper');
+            const icon = document.getElementById('icon-expand-list');
+            const text = document.getElementById('text-expand-list');
+
+            if (!isMobileListExpanded) {
+                wrapper.classList.remove('max-h-[380px]');
+                wrapper.classList.add('max-h-none');
+                icon.className = 'fa-solid fa-chevron-up text-[10px]';
+                text.innerText = 'Sembunyikan / Lipat Tabel';
+                isMobileListExpanded = true;
+            } else {
+                wrapper.classList.add('max-h-[380px]');
+                wrapper.classList.remove('max-h-none');
+                icon.className = 'fa-solid fa-chevron-down text-[10px]';
+                text.innerText = 'Perluas Tabel Lengkap';
+                isMobileListExpanded = false;
+            }
         }
 
         // --- FILTER & SORT ---
