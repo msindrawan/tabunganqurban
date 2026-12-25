@@ -61,32 +61,66 @@
         }
 
         body {
-            background-color: #090C0D;
+            background-color: #070b0d;
             color: #F1F5F9;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(159, 239, 0, 0.06) 0%, transparent 60%),
-                radial-gradient(rgba(32, 41, 45, 0.4) 1px, transparent 1px);
-            background-size: 100% 100%, 28px 28px;
-            background-position: 0 0, 0 0;
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(159, 239, 0, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 75% 82%, rgba(56, 189, 248, 0.10) 0%, transparent 50%),
+                radial-gradient(circle at 20% 85%, rgba(159, 239, 0, 0.08) 0%, transparent 45%),
+                linear-gradient(135deg, #06090b 0%, #0b1416 50%, #070b0e 100%);
+            background-attachment: fixed;
             -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        /* Glassmorphism Dark Card */
+        /* Ambient Glowing Blobs for Glass Refraction */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.45;
+        }
+
+        body::before {
+            width: 340px;
+            height: 340px;
+            top: 8%;
+            left: -80px;
+            background: rgba(159, 239, 0, 0.18);
+        }
+
+        body::after {
+            width: 420px;
+            height: 420px;
+            bottom: 5%;
+            right: -100px;
+            background: rgba(16, 185, 129, 0.18);
+        }
+
+        /* Enhanced Glassmorphism Panel Card */
         .sift-card {
-            background: rgba(17, 22, 24, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid #20292D;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(17, 22, 24, 0.48) 100%);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .sift-card:hover {
-            border-color: rgba(159, 239, 0, 0.35);
-            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px 0 rgba(159, 239, 0, 0.1);
+            border-color: rgba(159, 239, 0, 0.42);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(20, 28, 30, 0.58) 100%);
+            box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 0 24px 0 rgba(159, 239, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .neon-border-glow {
-            box-shadow: inset 0 0 0 1px rgba(159, 239, 0, 0.3), 0 0 20px rgba(159, 239, 0, 0.15);
+            box-shadow: inset 0 0 0 1px rgba(159, 239, 0, 0.35), 0 0 25px rgba(159, 239, 0, 0.18);
         }
 
         /* Progress Bar Animation */
@@ -106,10 +140,10 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #090C0D;
+            background: rgba(9, 12, 13, 0.6);
         }
         ::-webkit-scrollbar-thumb {
-            background: #20292D;
+            background: rgba(255, 255, 255, 0.18);
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
@@ -120,46 +154,12 @@
 <body class="font-sans min-h-screen flex flex-col selection:bg-sift-neon selection:text-sift-bg">
 
     <!-- Fixed Modern Tech Navbar -->
-    <header class="bg-sift-bg/80 sticky top-0 z-50 backdrop-blur-xl border-b border-sift-border/80">
-        <div class="container mx-auto py-3 sm:py-3.5 px-4 md:px-8 flex justify-between items-center">
-            <!-- Logo -->
-            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group" onclick="smoothScrollToTop()">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sift-neon/10 border border-sift-neon/30 flex items-center justify-center text-sift-neon group-hover:bg-sift-neon group-hover:text-sift-bg transition-all duration-300 shadow-neon-pill shrink-0">
-                    <i class="fa-solid fa-kaaba text-sm sm:text-base"></i>
-                </div>
-                <div class="leading-none">
-                    <div class="flex items-center gap-1 sm:gap-1.5">
-                        <span class="font-black text-sm sm:text-base tracking-tight text-white">Qurban</span>
-                        <span class="text-sift-neon font-black text-sm sm:text-base">2027</span>
-                    </div>
-                    <p class="text-[9px] sm:text-[10px] text-sift-textMuted font-mono tracking-widest uppercase mt-0.5">Puri Hijau</p>
-                </div>
-            </div>
-
-            <!-- Navigation Links (Desktop) -->
-            <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-sift-textMuted">
-                <a href="#stats-section" onclick="smoothScrollTo('stats-section', event)" class="hover:text-sift-neon transition-colors">Ringkasan</a>
-                <a href="#charts-section" onclick="smoothScrollTo('charts-section', event)" class="hover:text-sift-neon transition-colors">Grafik</a>
-                <a href="#calculator-section" onclick="smoothScrollTo('calculator-section', event)" class="hover:text-sift-neon transition-colors">Kalkulator Cicilan</a>
-                <a href="#data-section" onclick="smoothScrollTo('data-section', event)" class="hover:text-sift-neon transition-colors">Data Peserta</a>
-                <a href="#info-section" onclick="smoothScrollTo('info-section', event)" class="hover:text-sift-neon transition-colors">Informasi</a>
-            </nav>
-
-            <!-- Quran Verse & Quick Action -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <div class="hidden lg:flex items-center gap-2 bg-sift-card px-3.5 py-1.5 rounded-full border border-sift-border">
-                    <span class="font-arabic text-lg text-sift-neon">فَصَلِّ لِرَبِّكَ وَانْحَرْ</span>
-                </div>
-                <a href="https://forms.gle/zFWYre2uELpC7ufs6" target="_blank" class="bg-sift-neon hover:bg-sift-neonDark text-sift-bg text-[11px] sm:text-xs font-bold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 sm:gap-2 shadow-neon-pill hover:scale-105 shrink-0">
-                    <span>DAFTAR</span>
-                    <i class="fa-solid fa-arrow-right text-[9px] sm:text-[10px]"></i>
-                </a>
-            </div>
+    <header class="bg-white/5 sticky top-0 z-50 backdrop-blur-2xl border-b border-white/15 shadow-lg">
         </div>
     </header>
 
     <!-- Hero Section (Sift Hero Style) -->
-    <section class="relative py-8 sm:py-12 md:py-16 overflow-hidden border-b border-sift-border">
+    <section class="relative py-8 sm:py-12 md:py-16 overflow-hidden border-b border-white/10">
         <!-- Glow Orbs -->
         <div class="absolute top-1/4 left-10 w-72 h-72 bg-sift-neon/10 rounded-full blur-[100px] pointer-events-none"></div>
         <div class="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
@@ -235,26 +235,26 @@
 
                         <!-- Countdown Clock (Neon Modern) -->
                         <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 mb-4 sm:mb-6">
-                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                            <div class="bg-white/5 backdrop-blur-md border border-white/15 p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center shadow-inner">
                                 <span id="days" class="block text-xl sm:text-3xl font-black text-sift-neon font-mono">00</span>
                                 <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Hari</span>
                             </div>
-                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                            <div class="bg-white/5 backdrop-blur-md border border-white/15 p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center shadow-inner">
                                 <span id="hours" class="block text-xl sm:text-3xl font-black text-white font-mono">00</span>
                                 <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Jam</span>
                             </div>
-                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                            <div class="bg-white/5 backdrop-blur-md border border-white/15 p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center shadow-inner">
                                 <span id="minutes" class="block text-xl sm:text-3xl font-black text-white font-mono">00</span>
                                 <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Menit</span>
                             </div>
-                            <div class="bg-sift-bg/90 border border-sift-border p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center">
+                            <div class="bg-white/5 backdrop-blur-md border border-white/15 p-2 sm:p-3 rounded-xl sm:rounded-2xl text-center shadow-inner">
                                 <span id="seconds" class="block text-xl sm:text-3xl font-black text-sift-neon font-mono">00</span>
                                 <span class="text-[8px] sm:text-[9px] uppercase tracking-wider text-sift-textMuted font-bold">Detik</span>
                             </div>
                         </div>
 
                         <!-- Mini Status Card -->
-                        <div class="bg-sift-bg/60 border border-sift-border/80 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center justify-between text-xs gap-2">
+                        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center justify-between text-xs gap-2">
                             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-sift-neon/10 text-sift-neon flex items-center justify-center font-bold shrink-0">
                                     <i class="fa-solid fa-bullseye text-xs sm:text-sm"></i>
@@ -366,151 +366,10 @@
             </div>
         </section>
 
-        <!-- Interactive Installment Calculator Section for Warga -->
-        <section id="calculator-section" class="sift-card p-5 sm:p-8 rounded-2xl relative overflow-hidden border border-sift-border">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-sift-border">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sift-neon/10 border border-sift-neon/30 text-[10px] sm:text-xs font-mono text-sift-neon mb-2">
-                        <i class="fa-solid fa-calculator"></i> SIMULASI SETORAN OTOMATIS
-                    </div>
-                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                        Kalkulator Simulasi Cicilan Qurban
-                    </h2>
-                    <p class="text-xs text-sift-textMuted mt-1">
-                        Hitung estimasi setoran rutin (bulanan, mingguan, harian) agar target qurban 2027 tercapai tepat waktu.
-                    </p>
-                </div>
-                <div class="bg-sift-bg border border-sift-border px-3.5 py-2.5 rounded-xl text-left md:text-right shrink-0">
-                    <p class="text-[10px] font-mono text-sift-textMuted uppercase">Sisa Waktu Menuju Hari H</p>
-                    <p id="calc-time-remaining-badge" class="text-xs sm:text-sm font-bold text-sift-neon font-mono">0 Bulan / 0 Minggu</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Calculator Inputs Panel -->
-                <div class="lg:col-span-6 space-y-4 bg-sift-bg/80 p-4 sm:p-6 rounded-2xl border border-sift-border">
-                    <!-- Participant Selector -->
-                    <div>
-                        <label class="block text-xs font-semibold text-sift-textMuted mb-1.5 uppercase font-mono">Pilih Peserta Terdaftar (Opsional)</label>
-                        <select id="calc-participant-select" onchange="onCalcParticipantChange()" class="w-full bg-sift-card border border-sift-border text-xs rounded-xl p-3 focus:outline-none focus:border-sift-neon transition-all text-white font-medium cursor-pointer">
-                            <option value="">-- Simulasi Mandiri (Bukan Peserta) --</option>
-                        </select>
-                    </div>
-
-                    <!-- Share Count & Target -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-sift-textMuted mb-1.5 uppercase font-mono">Jumlah Ekor / Bagian</label>
-                            <div class="flex items-center bg-sift-card border border-sift-border rounded-xl overflow-hidden">
-                                <button type="button" onclick="changeCalcShare(-1)" class="px-3.5 py-2.5 text-sift-textMuted hover:text-white bg-sift-bg hover:bg-sift-border transition-colors font-bold text-sm">-</button>
-                                <input type="number" id="calc-shares" value="1" min="1" max="10" oninput="calculateSimulation()" class="w-full bg-transparent text-center text-xs font-bold font-mono text-white focus:outline-none">
-                                <button type="button" onclick="changeCalcShare(1)" class="px-3.5 py-2.5 text-sift-textMuted hover:text-white bg-sift-bg hover:bg-sift-border transition-colors font-bold text-sm">+</button>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-sift-textMuted mb-1.5 uppercase font-mono">Target Total (Rp)</label>
-                            <input type="text" id="calc-target-display" readonly class="w-full bg-sift-card/60 border border-sift-border text-xs rounded-xl p-3 text-sift-neon font-bold font-mono focus:outline-none cursor-not-allowed" value="Rp 3.500.000">
-                        </div>
-                    </div>
-
-                    <!-- Current Savings Input -->
-                    <div>
-                        <div class="flex justify-between items-center mb-1.5">
-                            <label class="block text-xs font-semibold text-sift-textMuted uppercase font-mono">Saldo Terkumpul Saat Ini (Rp)</label>
-                            <span id="calc-deposited-hint" class="text-[10px] text-sift-neon font-mono truncate max-w-[180px]"></span>
-                        </div>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-sift-textMuted text-xs font-mono font-bold">Rp</span>
-                            <input type="number" id="calc-current-savings" value="0" min="0" step="50000" oninput="calculateSimulation()" class="w-full bg-sift-card border border-sift-border text-xs rounded-xl p-3 pl-10 focus:outline-none focus:border-sift-neon transition-all text-white font-mono font-bold">
-                        </div>
-                    </div>
-
-                    <!-- Target Time Selection -->
-                    <div>
-                        <div class="flex justify-between items-center mb-1.5">
-                            <label class="block text-xs font-semibold text-sift-textMuted uppercase font-mono">Estimasi Target Waktu</label>
-                            <span id="calc-months-val" class="text-xs font-bold text-sift-neon font-mono">Auto (Otomatis Countdown)</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" onclick="setCalcTimeMode('auto')" id="btn-time-auto" class="px-3 py-2 rounded-xl text-xs font-bold transition-all bg-sift-neon text-sift-bg border border-sift-neon">
-                                Otomatis Countdown
-                            </button>
-                            <button type="button" onclick="setCalcTimeMode('custom')" id="btn-time-custom" class="px-3 py-2 rounded-xl text-xs font-bold transition-all bg-sift-card text-sift-textMuted border border-sift-border hover:text-white">
-                                Bulan Custom
-                            </button>
-                        </div>
-                        <div id="custom-months-slider-container" class="mt-3 hidden">
-                            <div class="flex justify-between text-[11px] font-mono text-sift-textMuted mb-1">
-                                <span>1 Bulan</span>
-                                <span id="slider-months-display" class="text-sift-neon font-bold">9 Bulan</span>
-                                <span>24 Bulan</span>
-                            </div>
-                            <input type="range" id="calc-months-slider" min="1" max="24" value="9" oninput="onSliderMonthChange()" class="w-full accent-sift-neon cursor-pointer">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Simulation Results Output Panel -->
-                <div class="lg:col-span-6 space-y-3">
-                    <div class="bg-sift-bg/90 border border-sift-border rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-                        <div class="flex justify-between items-start mb-2">
-                            <div>
-                                <p class="text-[11px] font-mono text-sift-textMuted uppercase">Sisa Kekurangan Tabungan</p>
-                                <h3 id="res-remaining-total" class="text-xl sm:text-2xl font-black text-white font-mono mt-0.5">Rp 3.500.000</h3>
-                            </div>
-                            <span id="res-status-pill" class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-mono px-2.5 py-1 rounded-full font-bold">
-                                BELUM LUNAS
-                            </span>
-                        </div>
-                        <div class="w-full bg-sift-card rounded-full h-2.5 overflow-hidden border border-sift-border mt-3">
-                            <div id="res-progress-bar" class="h-full bg-sift-neon rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Recommendation Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <div class="sift-card p-3.5 rounded-xl border border-sift-border hover:border-sift-neon/50 transition-all text-center group">
-                            <p class="text-[10px] font-mono text-sift-textMuted uppercase mb-1">Setoran Per Bulan</p>
-                            <p id="res-per-month" class="text-base sm:text-lg font-black text-sift-neon font-mono">Rp 0</p>
-                            <p id="res-month-count" class="text-[9px] text-sift-textMuted font-mono mt-1">selama 0 bulan</p>
-                        </div>
-
-                        <div class="sift-card p-3.5 rounded-xl border border-sift-border hover:border-sift-neon/50 transition-all text-center group">
-                            <p class="text-[10px] font-mono text-sift-textMuted uppercase mb-1">Setoran Per Minggu</p>
-                            <p id="res-per-week" class="text-base sm:text-lg font-black text-white font-mono group-hover:text-sift-neon transition-colors">Rp 0</p>
-                            <p id="res-week-count" class="text-[9px] text-sift-textMuted font-mono mt-1">selama 0 minggu</p>
-                        </div>
-
-                        <div class="sift-card p-3.5 rounded-xl border border-sift-border hover:border-sift-neon/50 transition-all text-center group">
-                            <p class="text-[10px] font-mono text-sift-textMuted uppercase mb-1">Setoran Per Hari</p>
-                            <p id="res-per-day" class="text-base sm:text-lg font-black text-white font-mono group-hover:text-sift-neon transition-colors">Rp 0</p>
-                            <p id="res-day-count" class="text-[9px] text-sift-textMuted font-mono mt-1">selama 0 hari</p>
-                        </div>
-                    </div>
-
-                    <!-- Callout Recommendation Box -->
-                    <div class="bg-sift-neon/5 border border-sift-neon/20 p-4 rounded-xl text-xs space-y-2">
-                        <div class="flex items-center gap-2 font-bold text-sift-neon">
-                            <i class="fa-solid fa-lightbulb"></i>
-                            <span>Rekomendasi Setoran Warga</span>
-                        </div>
-                        <p id="res-recommendation-text" class="text-sift-textMuted leading-relaxed">
-                            Masukkan saldo tabungan Anda untuk melihat kalkulasi rekomendasi setoran rutin.
-                        </p>
-                        <div class="pt-2 flex justify-end">
-                            <button type="button" onclick="copySimulationSummary()" class="bg-sift-card hover:bg-sift-cardHover text-white border border-sift-border text-[11px] font-bold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-sm">
-                                <i class="fa-solid fa-copy text-sift-neon"></i> Salin Hasil Simulasi
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Search, Filter & Data Peserta Table -->
         <section id="data-section" class="sift-card rounded-2xl overflow-hidden">
             <!-- Table Action Bar -->
-            <div class="p-4 sm:p-6 border-b border-sift-border bg-sift-card/90">
+            <div class="p-4 sm:p-6 border-b border-white/10 bg-white/5 backdrop-blur-xl">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
                         <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
@@ -572,7 +431,7 @@
             </div>
 
             <!-- Desktop Table Header -->
-            <div class="hidden md:grid grid-cols-12 bg-sift-bg/80 px-6 py-3 text-[11px] font-mono font-bold text-sift-textMuted uppercase tracking-wider border-b border-sift-border">
+            <div class="hidden md:grid grid-cols-12 bg-white/5 px-6 py-3 text-[11px] font-mono font-bold text-sift-textMuted uppercase tracking-wider border-b border-white/10">
                 <div class="col-span-1">NO</div>
                 <div class="col-span-4">NAMA PESERTA</div>
                 <div class="col-span-3 text-right">SALDO TERKUMPUL</div>
@@ -582,13 +441,13 @@
 
             <!-- Dynamic Participant List dengan Batas Scroll Mobile -->
             <div id="participant-list-wrapper" class="max-h-[380px] md:max-h-none overflow-y-auto transition-all duration-300">
-                <div id="participant-list" class="divide-y divide-sift-border/60 bg-sift-card">
+                <div id="participant-list" class="divide-y divide-white/10 bg-transparent">
                     <!-- Javascript Injection -->
                 </div>
             </div>
 
             <!-- Tombol Lipat / Perluas Tabel Mobile -->
-            <div id="mobile-expand-bar" class="p-3 bg-sift-bg/90 border-t border-sift-border text-center md:hidden">
+            <div id="mobile-expand-bar" class="p-3 bg-white/5 border-t border-white/10 text-center md:hidden">
                 <button onclick="toggleMobileListExpand()" id="btn-expand-list" class="text-xs font-mono font-bold text-sift-neon hover:text-white transition-colors inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sift-card border border-sift-border">
                     <i id="icon-expand-list" class="fa-solid fa-chevron-down text-[10px]"></i> 
                     <span id="text-expand-list">Perluas Tabel Lengkap</span>
@@ -689,7 +548,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-sift-bg border-t border-sift-border py-8 text-center text-sift-textMuted text-xs">
+    <footer class="bg-white/5 backdrop-blur-xl border-t border-white/10 py-8 text-center text-sift-textMuted text-xs">
         <div class="container mx-auto px-4">
             <p class="font-bold text-white">Tabungan Qurban Perumahan Puri Hijau 2027</p>
             <p class="mt-1">Dikembangkan oleh <span class="text-sift-neon font-bold">Ayah Syathir</span></p>
@@ -743,10 +602,7 @@
                 <button onclick="copyParticipantSummary()" class="flex-1 bg-sift-neon hover:bg-sift-neonDark text-sift-bg font-bold py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-neon-pill">
                     <i class="fa-solid fa-copy"></i> Salin Rincian
                 </button>
-                <button onclick="simulateForParticipant(selectedParticipant.id)" class="bg-sift-bg hover:bg-sift-cardHover text-sift-neon border border-sift-neon/40 font-bold px-3 py-2.5 rounded-xl text-xs transition-all flex items-center gap-1">
-                    <i class="fa-solid fa-calculator"></i> Simulasi Sisa
-                </button>
-                <button onclick="closeModal()" class="bg-sift-bg hover:bg-sift-border text-white border border-sift-border font-semibold px-3 py-2.5 rounded-xl text-xs transition-all">
+                <button onclick="closeModal()" class="bg-sift-bg hover:bg-sift-border text-white border border-sift-border font-semibold px-4 py-2.5 rounded-xl text-xs transition-all">
                     Tutup
                 </button>
             </div>
@@ -841,9 +697,7 @@
 
                     showToast("Data berhasil diperbarui dari Google Sheets!");
                     applyFiltersAndSort();
-                    populateCalcParticipantDropdown();
                     populateMobileDropdown();
-                    calculateSimulation();
                 } else {
                     throw new Error("Invalid Format");
                 }
@@ -859,9 +713,7 @@
                 ];
 
                 applyFiltersAndSort();
-                populateCalcParticipantDropdown();
                 populateMobileDropdown();
-                calculateSimulation();
             } finally {
                 if(refreshBtn) {
                     setTimeout(() => refreshBtn.querySelector('i').classList.remove('fa-spin'), 600);
@@ -1258,176 +1110,6 @@
         document.getElementById("detail-modal").addEventListener("click", (e) => {
             if(e.target.id === "detail-modal") closeModal();
         });
-
-        // --- KALKULATOR SIMULASI CICILAN LOGIC ---
-        let calcTimeMode = 'auto';
-
-        function getRemainingTimeFromCountdown() {
-            const now = new Date().getTime();
-            const distance = TARGET_DATE - now;
-            if (distance <= 0) return { months: 1, weeks: 1, days: 1 };
-
-            const days = Math.max(1, Math.ceil(distance / (1000 * 60 * 60 * 24)));
-            const weeks = Math.max(1, Math.ceil(days / 7));
-            const months = Math.max(1, Math.ceil(days / 30.4375));
-
-            return { months, weeks, days };
-        }
-
-        function setCalcTimeMode(mode) {
-            calcTimeMode = mode;
-            const btnAuto = document.getElementById('btn-time-auto');
-            const btnCustom = document.getElementById('btn-time-custom');
-            const container = document.getElementById('custom-months-slider-container');
-            const badge = document.getElementById('calc-months-val');
-
-            if (mode === 'auto') {
-                btnAuto.className = "px-3 py-2 rounded-xl text-xs font-bold transition-all bg-sift-neon text-sift-bg border border-sift-neon";
-                btnCustom.className = "px-3 py-2 rounded-xl text-xs font-bold transition-all bg-sift-card text-sift-textMuted border border-sift-border hover:text-white";
-                container.classList.add('hidden');
-                badge.innerText = "Auto (Otomatis Countdown)";
-            } else {
-                btnCustom.className = "px-3 py-2 rounded-xl text-xs font-bold transition-all bg-sift-neon text-sift-bg border border-sift-neon";
-                btnAuto.className = "px-3 py-2 rounded-xl text-xs font-bold transition-all bg-sift-card text-sift-textMuted border border-sift-border hover:text-white";
-                container.classList.remove('hidden');
-                badge.innerText = `${document.getElementById('calc-months-slider').value} Bulan Custom`;
-            }
-            calculateSimulation();
-        }
-
-        function onSliderMonthChange() {
-            const val = document.getElementById('calc-months-slider').value;
-            document.getElementById('slider-months-display').innerText = `${val} Bulan`;
-            document.getElementById('calc-months-val').innerText = `${val} Bulan Custom`;
-            calculateSimulation();
-        }
-
-        function changeCalcShare(delta) {
-            const input = document.getElementById('calc-shares');
-            let val = parseInt(input.value) || 1;
-            val = Math.max(1, Math.min(10, val + delta));
-            input.value = val;
-            calculateSimulation();
-        }
-
-        function populateCalcParticipantDropdown() {
-            const select = document.getElementById('calc-participant-select');
-            if (!select) return;
-            select.innerHTML = '<option value="">-- Simulasi Mandiri (Bukan Peserta) --</option>';
-            participants.forEach(p => {
-                const isLunas = p.deposited >= TARGET_PER_PERSON;
-                const option = document.createElement('option');
-                option.value = p.id;
-                option.text = `${p.id}. ${p.name} (${formatRupiah(p.deposited)}) ${isLunas ? '✔ LUNAS' : ''}`;
-                select.appendChild(option);
-            });
-        }
-
-        function onCalcParticipantChange() {
-            const select = document.getElementById('calc-participant-select');
-            const selectedId = parseInt(select.value);
-            const hint = document.getElementById('calc-deposited-hint');
-            const savingsInput = document.getElementById('calc-current-savings');
-
-            if (selectedId) {
-                const p = participants.find(x => x.id === selectedId);
-                if (p) {
-                    savingsInput.value = p.deposited;
-                    hint.innerText = `Terhubung: ${p.name}`;
-                }
-            } else {
-                hint.innerText = "";
-            }
-            calculateSimulation();
-        }
-
-        function calculateSimulation() {
-            const shares = Math.max(1, parseInt(document.getElementById('calc-shares').value) || 1);
-            const targetTotal = shares * TARGET_PER_PERSON;
-            document.getElementById('calc-target-display').value = formatRupiah(targetTotal);
-
-            const currentSavings = Math.max(0, parseInt(document.getElementById('calc-current-savings').value) || 0);
-            const remaining = Math.max(0, targetTotal - currentSavings);
-
-            let months = 1, weeks = 1, days = 1;
-            const timeInfo = getRemainingTimeFromCountdown();
-
-            if (calcTimeMode === 'auto') {
-                months = timeInfo.months;
-                weeks = timeInfo.weeks;
-                days = timeInfo.days;
-            } else {
-                months = Math.max(1, parseInt(document.getElementById('calc-months-slider').value) || 1);
-                weeks = Math.max(1, Math.ceil(months * 4.345));
-                days = Math.max(1, Math.ceil(months * 30.4375));
-            }
-
-            document.getElementById('calc-time-remaining-badge').innerText = `${timeInfo.months} Bulan / ${timeInfo.weeks} Minggu (${timeInfo.days} Hari)`;
-            document.getElementById('res-remaining-total').innerText = formatRupiah(remaining);
-
-            const progressPct = Math.min(100, Math.round((currentSavings / targetTotal) * 100));
-            document.getElementById('res-progress-bar').style.width = `${progressPct}%`;
-
-            const statusPill = document.getElementById('res-status-pill');
-            if (remaining === 0) {
-                statusPill.className = "bg-sift-neon/10 text-sift-neon border border-sift-neon/30 text-[10px] font-mono px-2.5 py-1 rounded-full font-bold";
-                statusPill.innerText = "LUNAS / TERCAPAI";
-            } else {
-                statusPill.className = "bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-mono px-2.5 py-1 rounded-full font-bold";
-                statusPill.innerText = "BELUM LUNAS";
-            }
-
-            const perMonth = remaining > 0 ? Math.ceil(remaining / months) : 0;
-            const perWeek = remaining > 0 ? Math.ceil(remaining / weeks) : 0;
-            const perDay = remaining > 0 ? Math.ceil(remaining / days) : 0;
-
-            document.getElementById('res-per-month').innerText = formatRupiah(perMonth);
-            document.getElementById('res-month-count').innerText = `selama ${months} bulan`;
-
-            document.getElementById('res-per-week').innerText = formatRupiah(perWeek);
-            document.getElementById('res-week-count').innerText = `selama ${weeks} minggu`;
-
-            document.getElementById('res-per-day').innerText = formatRupiah(perDay);
-            document.getElementById('res-day-count').innerText = `selama ${days} hari`;
-
-            const textElem = document.getElementById('res-recommendation-text');
-            if (remaining === 0) {
-                textElem.innerHTML = `Alhamdulillah! Tabungan qurban Anda sudah <span class="text-sift-neon font-bold">100% LUNAS</span>. Semoga Allah menerima niat dan ibadah qurban Anda.`;
-            } else {
-                textElem.innerHTML = `Untuk mencapai target <span class="text-white font-bold">${shares} ekor/bagian (${formatRupiah(targetTotal)})</span> dengan sisa waktu <span class="text-sift-neon font-bold">${months} bulan (${weeks} minggu)</span>, Anda disarankan menabung sebesar <span class="text-sift-neon font-bold">${formatRupiah(perMonth)}/bulan</span> atau <span class="text-sift-neon font-bold">${formatRupiah(perWeek)}/minggu</span> (sekitar ${formatRupiah(perDay)}/hari).`;
-            }
-        }
-
-        function simulateForParticipant(id) {
-            closeModal();
-            const select = document.getElementById('calc-participant-select');
-            if (select) {
-                select.value = id;
-                onCalcParticipantChange();
-            }
-            smoothScrollTo('calculator-section');
-        }
-
-        function copySimulationSummary() {
-            const shares = document.getElementById('calc-shares').value;
-            const target = document.getElementById('calc-target-display').value;
-            const savings = formatRupiah(parseInt(document.getElementById('calc-current-savings').value) || 0);
-            const remaining = document.getElementById('res-remaining-total').innerText;
-            const perMonth = document.getElementById('res-per-month').innerText;
-            const perWeek = document.getElementById('res-per-week').innerText;
-            const perDay = document.getElementById('res-per-day').innerText;
-
-            const summary = `*Simulasi Cicilan Tabungan Qurban 2027*\nJumlah Bagian: ${shares}\nTarget Nominal: ${target}\nSaldo Saat Ini: ${savings}\nSisa Kekurangan: ${remaining}\n\n*Rekomendasi Setoran:*\n• Bulanan: ${perMonth}\n• Mingguan: ${perWeek}\n• Harian: ${perDay}`;
-
-            const dummy = document.createElement("textarea");
-            document.body.appendChild(dummy);
-            dummy.value = summary;
-            dummy.select();
-            document.execCommand("copy");
-            document.body.removeChild(dummy);
-
-            showToast("Hasil simulasi berhasil disalin ke clipboard!");
-        }
 
         // App Init
         fetchSpreadsheetData();
